@@ -1,0 +1,73 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&display=swap');
+
+@font-face {
+  font-family: 'Jameel Noori Nastaleeq';
+  src: url('https://cdn.jsdelivr.net/gh/MehrType/Jameel-Noori-Nastaleeq/JameelNooriNastaleeqKasheeda.woff2') format('woff2'),
+       url('https://cdn.jsdelivr.net/gh/MehrType/Jameel-Noori-Nastaleeq/JameelNooriNastaleeq.woff') format('woff');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-inter: 'Plus Jakarta Sans', system-ui, sans-serif;
+}
+
+body {
+  color: #0f172a;
+  background: #f8fafc;
+  font-family: var(--font-inter);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-urdu {
+  font-family: 'Jameel Noori Nastaleeq', 'Noto Nastaliq Urdu', serif;
+  line-height: 2.2;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #091210;
+}
+::-webkit-scrollbar-thumb {
+  background: #047857;
+  border-radius: 5px;
+  border: 2px solid #091210;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #059669;
+}
+
+/* Luxury Shadows & Glassmorphism */
+.shadow-luxury {
+  box-shadow: 0 15px 35px -5px rgba(6, 78, 59, 0.1), 0 5px 15px -3px rgba(15, 23, 42, 0.05);
+}
+
+.shadow-gold-lg {
+  box-shadow: 0 10px 30px -5px rgba(217, 119, 6, 0.3);
+}
+
+.text-gold-gradient {
+  background: linear-gradient(135deg, #fef08a 0%, #f59e0b 50%, #d97706 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.text-emerald-gradient {
+  background: linear-gradient(135deg, #a7f3d0 0%, #10b981 50%, #047857 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Metallic Border Effect */
+.border-gold-metallic {
+  border-image: linear-gradient(to right, #f59e0b, #fbbf24, #d97706) 1;
+}
