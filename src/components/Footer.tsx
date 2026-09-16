@@ -12,7 +12,7 @@ export default function Footer() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
           
-          {/* Column 1: Branding & Urdu Title */}
+          {/* Column 1: Branding & Description */}
           <div className="space-y-4">
             <div className="flex items-center gap-3">
               <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-emerald-800 to-slate-900 flex items-center justify-center text-amber-400 border border-emerald-500/30 shadow-md">
@@ -28,8 +28,8 @@ export default function Footer() {
               </div>
             </div>
 
-            <p className="font-urdu text-2xl text-amber-400 leading-relaxed font-bold">
-              طاہر برادرز اسٹیٹ اینڈ بلڈرز — لاہور یونین گرین سپیشلسٹ
+            <p className="text-sm font-bold text-amber-400 leading-relaxed">
+              Premier Real Estate Advisory & Turnkey Construction in Lahore
             </p>
 
             <p className="text-xs text-slate-400 leading-relaxed font-sans">
@@ -50,13 +50,16 @@ export default function Footer() {
                 <a href="#plots" className="hover:text-emerald-400 transition-colors">Lahore Union Green Plots</a>
               </li>
               <li>
-                <a href="#calculator" className="hover:text-emerald-400 transition-colors">Interactive Installment Calculator</a>
+                <a href="#calculator" className="hover:text-emerald-400 transition-colors">Installment Calculator</a>
               </li>
               <li>
-                <a href="#consultant" className="hover:text-emerald-400 transition-colors">About</a>
+                <a href="#consultant" className="hover:text-emerald-400 transition-colors">About Consultant</a>
               </li>
               <li>
-                <a href="#contact" className="hover:text-emerald-400 transition-colors">Office Address & Contact</a>
+                <a href="#construction" className="hover:text-emerald-400 transition-colors">Construction Services</a>
+              </li>
+              <li>
+                <a href="#contact" className="hover:text-emerald-400 transition-colors">Office & Contact</a>
               </li>
             </ul>
           </div>
@@ -69,23 +72,23 @@ export default function Footer() {
             <ul className="space-y-2.5 text-xs">
               <li className="flex justify-between text-slate-300">
                 <span>3 Marla Residential</span>
-                <span className="text-emerald-400 font-bold font-mono">13.5 Lacs</span>
+                <span className="text-emerald-400 font-bold font-mono">1.35 Million</span>
               </li>
               <li className="flex justify-between text-slate-300">
                 <span>5 Marla Residential</span>
-                <span className="text-amber-400 font-bold font-mono">21 Lacs</span>
+                <span className="text-amber-400 font-bold font-mono">2.10 Million</span>
               </li>
               <li className="flex justify-between text-slate-300">
                 <span>10 Marla Residential</span>
-                <span className="text-emerald-400 font-bold font-mono">38 Lacs</span>
+                <span className="text-emerald-400 font-bold font-mono">3.80 Million</span>
               </li>
               <li className="flex justify-between text-slate-300">
                 <span>1 Kanal Luxury</span>
-                <span className="text-emerald-400 font-bold font-mono">70 Lacs</span>
+                <span className="text-emerald-400 font-bold font-mono">7.00 Million</span>
               </li>
               <li className="flex justify-between text-slate-300">
                 <span>2 Marla Commercial</span>
-                <span className="text-amber-400 font-bold font-mono">32 Lacs</span>
+                <span className="text-amber-400 font-bold font-mono">3.20 Million</span>
               </li>
             </ul>
           </div>

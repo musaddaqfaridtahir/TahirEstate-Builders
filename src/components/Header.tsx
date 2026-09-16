@@ -19,8 +19,8 @@ export default function Header() {
     { name: "Home", href: "#" },
     { name: "Plots & Pricing", href: "#plots" },
     { name: "Installment Calculator", href: "#calculator" },
-    { name: "About", href: "#consultant" },
-    { name: "Construction", href: "#construction" },
+    { name: "About Consultant", href: "#consultant" },
+    { name: "Construction Services", href: "#construction" },
     { name: "Contact", href: "#contact" },
   ];
 
@@ -40,7 +40,7 @@ export default function Header() {
             {/* Logo Emblem */}
             <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-emerald-800 via-emerald-700 to-slate-900 p-0.5 shadow-md group-hover:scale-105 transition-transform duration-300 shrink-0">
               <div className="w-full h-full bg-slate-950 rounded-[10px] flex items-center justify-center border border-amber-500/30">
-                <Building2 className="w-6.5 h-6.5 text-amber-400 group-hover:rotate-6 transition-transform" />
+                <Building2 className="w-6 h-6 text-amber-400 group-hover:rotate-6 transition-transform" />
               </div>
             </div>
 
@@ -102,11 +102,12 @@ export default function Header() {
               <div>
                 <p className="text-xs text-amber-400 font-semibold uppercase tracking-wider font-sans">Tahir Brothers</p>
                 <p className="text-sm font-bold text-white">Estate & Builders</p>
-                <p className="text-xs text-emerald-400 font-bold font-urdu">لاہور یونین گرین اسپیشلسٹ</p>
+                <p className="text-xs text-emerald-400 font-bold">Lahore Union Green Specialist</p>
               </div>
               <a
                 href="tel:+923001393020"
                 className="p-2.5 rounded-full bg-emerald-600 text-white shadow"
+                aria-label="Call +92 300 1393020"
               >
                 <Phone className="w-4 h-4" />
               </a>

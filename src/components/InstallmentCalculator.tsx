@@ -5,16 +5,16 @@ import { Calculator, ShieldCheck, MessageCircle, ArrowRight, CheckCircle2 } from
 
 export default function InstallmentCalculator() {
   const [selectedPlotPrice, setSelectedPlotPrice] = useState<number>(2100000); // Default 5 Marla (21 Lacs)
-  const [selectedPlotName, setSelectedPlotName] = useState<string>("5 مرلہ رہائشی پلاٹ");
+  const [selectedPlotName, setSelectedPlotName] = useState<string>("5 Marla Residential Plot");
   const [downPayment, setDownPayment] = useState<number>(350000); // Default 350,000 PKR
   const [durationYears, setDurationYears] = useState<number>(3); // Default 3 Years
 
   const plotOptions = [
-    { name: "3 مرلہ رہائشی (13.5 لاکھ)", price: 1350000, defaultDown: 250000 },
-    { name: "5 مرلہ رہائشی (21 لاکھ)", price: 2100000, defaultDown: 350000 },
-    { name: "10 مرلہ رہائشی (38 لاکھ)", price: 3800000, defaultDown: 600000 },
-    { name: "1 کنال لکژری (70 لاکھ)", price: 7000000, defaultDown: 1000000 },
-    { name: "2 مرلہ کمرشل (32 لاکھ)", price: 3200000, defaultDown: 550000 },
+    { name: "3 Marla Residential (PKR 1.35M)", price: 1350000, defaultDown: 250000 },
+    { name: "5 Marla Residential (PKR 2.10M)", price: 2100000, defaultDown: 350000 },
+    { name: "10 Marla Residential (PKR 3.80M)", price: 3800000, defaultDown: 600000 },
+    { name: "1 Kanal Luxury (PKR 7.00M)", price: 7000000, defaultDown: 1000000 },
+    { name: "2 Marla Commercial (PKR 3.20M)", price: 3200000, defaultDown: 550000 },
   ];
 
   const handlePlotSelect = (opt: typeof plotOptions[0]) => {
@@ -33,14 +33,14 @@ export default function InstallmentCalculator() {
 
   const getWhatsAppLockLink = () => {
     const text = encodeURIComponent(
-      `السلام علیکم حافظ احمد رضا صاحب!\nمیں نے لاہور یونین گرین میں کسٹم اقساط پلان کیلیکولیٹ کیا ہے:\n` +
-        `- منتخب پلاٹ: ${selectedPlotName}\n` +
-        `- کل قیمت: ${formatPKR(selectedPlotPrice)}\n` +
-        `- ڈاؤن پیمنٹ: ${formatPKR(downPayment)}\n` +
-        `- بقایا رقم: ${formatPKR(remainingBalance)}\n` +
-        `- مدت: ${durationYears} سال (${totalMonths} ماہ)\n` +
-        `- ماہانہ قسط: ${formatPKR(monthlyInstallment)} / ماہ\n` +
-        `براہ کرم یہ پیمنٹ پلان واٹس ایپ پر میرے لیے لاک کروائیں۔`
+      `Assalam-o-Alaikum Hafiz Ahmad Raza Sahib!\nI calculated a custom installment plan for Lahore Union Green:\n` +
+        `- Selected Plot: ${selectedPlotName}\n` +
+        `- Total Price: ${formatPKR(selectedPlotPrice)}\n` +
+        `- Down Payment: ${formatPKR(downPayment)}\n` +
+        `- Remaining Balance: ${formatPKR(remainingBalance)}\n` +
+        `- Duration: ${durationYears} Years (${totalMonths} Months)\n` +
+        `- Monthly Installment: ${formatPKR(monthlyInstallment)} / Month\n` +
+        `Please lock this payment schedule for me.`
     );
     return `https://wa.me/923001393020?text=${text}`;
   };
@@ -53,11 +53,11 @@ export default function InstallmentCalculator() {
         <div className="text-center max-w-3xl mx-auto mb-12 space-y-3">
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-500/20 border border-amber-500/40 text-amber-300 text-xs font-bold">
             <Calculator className="w-4 h-4 text-amber-400" />
-            <span>آن لائن اقساط کیلیکولیٹر</span>
+            <span>Interactive Financial Tool</span>
           </div>
 
-          <h2 className="font-urdu text-4xl sm:text-5xl font-bold text-amber-400 leading-tight">
-            لاہور یونین گرین – لائیو اقساط کیلیکولیٹر
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-amber-400 tracking-tight leading-tight">
+            Lahore Union Green – Live Installment Calculator
           </h2>
 
           <p className="text-slate-300 text-sm sm:text-base font-sans">
@@ -73,17 +73,17 @@ export default function InstallmentCalculator() {
             
             {/* Step 1: Select Plot Category */}
             <div>
-              <label className="block font-urdu text-xl font-bold text-amber-400 mb-2">
-                1. پلاٹ کا سائز اور کل قیمت منتخب کریں
+              <label className="block text-sm font-bold text-amber-400 uppercase tracking-wider mb-2">
+                1. Select Plot Size & Total Price
               </label>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                 {plotOptions.map((opt, idx) => (
                   <button
                     key={idx}
                     onClick={() => handlePlotSelect(opt)}
-                    className={`p-3 rounded-2xl font-urdu text-lg transition-all border text-right flex items-center justify-between ${
+                    className={`p-3 rounded-2xl text-xs sm:text-sm font-bold transition-all border text-left flex items-center justify-between ${
                       selectedPlotPrice === opt.price
-                        ? "bg-emerald-700 border-emerald-500 text-white font-bold shadow-lg"
+                        ? "bg-emerald-700 border-emerald-500 text-white shadow-lg"
                         : "bg-slate-950 border-slate-800 text-slate-300 hover:bg-slate-800"
                     }`}
                   >
@@ -99,8 +99,8 @@ export default function InstallmentCalculator() {
             {/* Step 2: Down Payment Slider */}
             <div>
               <div className="flex justify-between items-center mb-2">
-                <label className="font-urdu text-xl font-bold text-amber-400">
-                  2. ڈاؤن پیمنٹ (Range: 2 لاکھ سے 10 لاکھ PKR)
+                <label className="text-sm font-bold text-amber-400 uppercase tracking-wider">
+                  2. Down Payment (PKR 200K - 1M)
                 </label>
                 <span className="text-base font-bold text-emerald-400 font-mono">
                   {formatPKR(downPayment)}
@@ -126,8 +126,8 @@ export default function InstallmentCalculator() {
 
             {/* Step 3: Duration Selector */}
             <div>
-              <label className="block font-urdu text-xl font-bold text-amber-400 mb-2">
-                3. اقساط کی مدت منتخب کریں (2, 3, یا 4 سال)
+              <label className="block text-sm font-bold text-amber-400 uppercase tracking-wider mb-2">
+                3. Select Installment Duration (2, 3, or 4 Years)
               </label>
               <div className="grid grid-cols-3 gap-3">
                 {[2, 3, 4].map((years) => (
@@ -140,7 +140,7 @@ export default function InstallmentCalculator() {
                         : "bg-slate-950 border-slate-800 text-slate-300 hover:bg-slate-800"
                     }`}
                   >
-                    <span className="font-urdu text-2xl block">{years} سال</span>
+                    <span className="text-lg font-extrabold block">{years} Years</span>
                     <span className="text-[11px] font-sans opacity-80 block font-mono">
                       ({years * 12} Months)
                     </span>
@@ -158,7 +158,7 @@ export default function InstallmentCalculator() {
               <span className="text-xs text-amber-400 font-bold uppercase tracking-wider block">
                 Calculated Plan Summary
               </span>
-              <h3 className="font-urdu text-3xl font-bold text-white mt-1">
+              <h3 className="text-2xl font-extrabold text-white mt-1">
                 {selectedPlotName}
               </h3>
             </div>
@@ -167,21 +167,21 @@ export default function InstallmentCalculator() {
             <div className="space-y-4">
               
               <div className="bg-slate-900/90 p-4 rounded-2xl border border-slate-800 flex justify-between items-center">
-                <span className="font-urdu text-xl text-slate-300">کل پلاٹ کی قیمت</span>
+                <span className="text-sm font-medium text-slate-300">Total Plot Price</span>
                 <span className="text-xl font-extrabold text-white font-mono">
                   {formatPKR(selectedPlotPrice)}
                 </span>
               </div>
 
               <div className="bg-emerald-950/80 p-4 rounded-2xl border border-emerald-500/40 flex justify-between items-center">
-                <span className="font-urdu text-xl text-emerald-300">منتخب ڈاؤن پیمنٹ</span>
+                <span className="text-sm font-medium text-emerald-300">Selected Down Payment</span>
                 <span className="text-xl font-extrabold text-emerald-400 font-mono">
                   {formatPKR(downPayment)}
                 </span>
               </div>
 
               <div className="bg-slate-900/90 p-4 rounded-2xl border border-slate-800 flex justify-between items-center">
-                <span className="font-urdu text-xl text-slate-300">بقایا رقم (اقساط)</span>
+                <span className="text-sm font-medium text-slate-300">Remaining Balance</span>
                 <span className="text-xl font-extrabold text-amber-400 font-mono">
                   {formatPKR(remainingBalance)}
                 </span>
@@ -189,10 +189,10 @@ export default function InstallmentCalculator() {
 
               {/* Monthly Installment Highlight Box */}
               <div className="bg-gradient-to-r from-amber-500 to-amber-600 p-6 rounded-2xl text-slate-950 shadow-xl space-y-1">
-                <span className="font-urdu text-2xl font-bold block">
-                  ماہانہ قسط ({totalMonths} ماہ کی مدت)
+                <span className="text-xs font-bold uppercase tracking-wider block">
+                  Estimated Monthly Installment ({totalMonths} Months)
                 </span>
-                <span className="text-3xl sm:text-4xl font-extrabold font-mono block">
+                <span className="text-3xl sm:text-4xl font-black font-mono block">
                   {formatPKR(monthlyInstallment)} / Month
                 </span>
               </div>
@@ -205,10 +205,10 @@ export default function InstallmentCalculator() {
                 href={getWhatsAppLockLink()}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full flex items-center justify-center gap-2 py-4 px-6 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold transition-all shadow-xl hover:scale-[1.02] border border-emerald-400/40"
+                className="w-full flex items-center justify-center gap-2 py-4 px-6 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold transition-all shadow-xl hover:scale-[1.02] border border-emerald-400/40 text-sm"
               >
                 <MessageCircle className="w-5 h-5 fill-white/20" />
-                <span className="font-urdu text-2xl">یہ پلان واٹس ایپ پر لاک کروائیں</span>
+                <span>Lock This Plan on WhatsApp</span>
               </a>
             </div>
 

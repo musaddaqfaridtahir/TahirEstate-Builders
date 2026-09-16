@@ -7,7 +7,7 @@ export default function ContactSection() {
   const [formData, setFormData] = useState({
     name: "",
     phone: "",
-    interest: "Lahore Union Green Plot",
+    interest: "Lahore Union Green Residential Plot",
     message: "",
   });
 
@@ -16,7 +16,7 @@ export default function ContactSection() {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     const whatsappMsg = encodeURIComponent(
-      `السلام علیکم حافظ احمد رضا صاحب!\nنام: ${formData.name}\nفون: ${formData.phone}\nضرورت: ${formData.interest}\nپیغام: ${formData.message}`
+      `Assalam-o-Alaikum Hafiz Ahmad Raza Sahib!\nName: ${formData.name}\nPhone: ${formData.phone}\nRequirement: ${formData.interest}\nMessage: ${formData.message}`
     );
     window.open(`https://wa.me/923001393020?text=${whatsappMsg}`, "_blank");
     setSubmitted(true);
@@ -30,10 +30,10 @@ export default function ContactSection() {
         <div className="text-center max-w-3xl mx-auto mb-16 space-y-3">
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-100 border border-emerald-300 text-emerald-800 text-xs font-bold">
             <MapPin className="w-4 h-4 text-emerald-700" />
-            <span>دفتر کا پتہ و رابطہ</span>
+            <span>Office Location & Inquiries</span>
           </div>
-          <h2 className="font-urdu text-4xl sm:text-5xl font-bold text-slate-900 leading-tight">
-            طاہر برادرز اسٹیٹ اینڈ بلڈرز – رابطہ کریں
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight">
+            Get in Touch with Tahir Brothers Estate & Builders
           </h2>
           <p className="text-sm sm:text-base text-slate-600 font-sans">
             Visit our main office or send a direct inquiry to Hafiz Ahmad Raza (+92 300 1393020).
@@ -47,7 +47,7 @@ export default function ContactSection() {
           <div className="lg:col-span-5 space-y-6">
             <div className="bg-white rounded-3xl p-7 sm:p-8 border border-slate-200 shadow-luxury space-y-6">
               
-              <h3 className="font-urdu text-3xl font-bold text-slate-900 border-b border-slate-100 pb-3">
+              <h3 className="text-2xl font-extrabold text-slate-900 border-b border-slate-100 pb-3">
                 Main Office Lahore
               </h3>
 
@@ -112,18 +112,18 @@ export default function ContactSection() {
           <div className="lg:col-span-7 bg-white rounded-3xl p-7 sm:p-8 border border-slate-200 shadow-luxury">
             
             <div className="mb-6">
-              <h3 className="font-urdu text-3xl font-bold text-slate-900">
-                حافظ احمد رضا کو براہِ راست پیغام بھیجیں
+              <h3 className="text-2xl font-extrabold text-slate-900">
+                Send a Direct Inquiry to Hafiz Ahmad Raza
               </h3>
               <p className="text-xs text-slate-500 font-sans mt-1">
-                Fill out the form below to initiate direct WhatsApp conversation.
+                Fill out the form below to initiate a direct WhatsApp conversation.
               </p>
             </div>
 
             {submitted ? (
               <div className="p-8 rounded-2xl bg-emerald-50 border border-emerald-200 text-center space-y-3">
                 <CheckCircle2 className="w-12 h-12 text-emerald-600 mx-auto" />
-                <h4 className="text-lg font-bold text-emerald-900">پیغام موصول ہو گیا!</h4>
+                <h4 className="text-lg font-bold text-emerald-900">Inquiry Received!</h4>
                 <p className="text-xs text-emerald-800 font-sans">
                   Opening WhatsApp chat with Hafiz Ahmad Raza (+92 300 1393020)...
                 </p>
@@ -131,7 +131,7 @@ export default function ContactSection() {
                   onClick={() => setSubmitted(false)}
                   className="px-4 py-2 bg-emerald-700 text-white rounded-lg text-xs font-bold"
                 >
-                  ایک اور پیغام بھیجیں
+                  Send Another Inquiry
                 </button>
               </div>
             ) : (
@@ -140,7 +140,7 @@ export default function ContactSection() {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
                     <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
-                      آپ کا نام / Full Name
+                      Your Full Name *
                     </label>
                     <input
                       type="text"
@@ -154,7 +154,7 @@ export default function ContactSection() {
 
                   <div>
                     <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
-                      واٹس ایپ نمبر / WhatsApp Number
+                      WhatsApp Contact Number *
                     </label>
                     <input
                       type="tel"
@@ -169,7 +169,7 @@ export default function ContactSection() {
 
                 <div>
                   <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
-                    ضرورت / Category
+                    Requirement Category
                   </label>
                   <select
                     value={formData.interest}
@@ -177,19 +177,19 @@ export default function ContactSection() {
                     className="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none"
                   >
                     <option value="Lahore Union Green Residential Plot">3 / 5 / 10 Marla Residential Plot</option>
-                    <option value="Lahore Union Green Commercial Plot">Commercial Plot</option>
+                    <option value="Lahore Union Green Commercial Plot">Commercial Plot (Main Boulevard)</option>
                     <option value="House Construction Consultation">House Construction (Grey Structure / Turnkey)</option>
-                    <option value="Site Visit Request">Site Visit Request</option>
+                    <option value="Site Visit Request">Schedule Free Guided Site Visit</option>
                   </select>
                 </div>
 
                 <div>
                   <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
-                    پیغام / Message
+                    Your Message / Specific Requirements
                   </label>
                   <textarea
                     rows={4}
-                    placeholder="اپنے مطلوبہ پلاٹ یا اقساط کی تفصیلات لکھیں..."
+                    placeholder="Tell us about your preferred plot size, installment budget, or timeline..."
                     value={formData.message}
                     onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                     className="w-full p-4 rounded-xl border border-slate-300 focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none"
@@ -198,10 +198,10 @@ export default function ContactSection() {
 
                 <button
                   type="submit"
-                  className="w-full flex items-center justify-center gap-2 py-4 px-6 rounded-2xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold transition-all shadow-md"
+                  className="w-full flex items-center justify-center gap-2 py-4 px-6 rounded-2xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold transition-all shadow-md text-sm"
                 >
                   <MessageCircle className="w-4 h-4 fill-white/20" />
-                  <span className="font-urdu text-2xl">واٹس ایپ پر پیغام بھیجیں (+923001393020)</span>
+                  <span>Send Message via WhatsApp (+92 300 1393020)</span>
                 </button>
 
               </form>

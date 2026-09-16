@@ -5,13 +5,13 @@ import { UserCheck, ShieldCheck, Phone, MessageCircle, MapPin, CheckCircle2, Clo
 
 export default function AboutConsultant() {
   const whatsappUrl =
-    "https://wa.me/923001393020?text=Assalam-o-Alaikum%20Hafiz%20Ahmad%20Raza%20Sahib!%20I%20want%20to%20schedule%20a%20site%20visit%20for%20Lahore%20Union%20Green.";
+    "https://wa.me/923001393020?text=Assalam-o-Alaikum%20Hafiz%20Ahmad%20Raza%20Sahib!%20I%20would%20like%20to%20schedule%20a%20site%20visit%20for%20Lahore%20Union%20Green.";
 
   const trustPoints = [
-    { titleUrdu: "تصدیق شدہ فائلز", sub: "100% Verified Legal Documents" },
-    { titleUrdu: "کوئی پوشیدہ چارجز نہیں", sub: "Transparent Fixed Pricing" },
-    { titleUrdu: "فوری ٹرانسفر سپورٹ", sub: "Fast Official Title Transfer" },
-    { titleUrdu: "سائٹ وزٹ کی سہولت", sub: "Free Guided Site Visit" },
+    { title: "Verified Legal Files", sub: "100% Documented Title Verification" },
+    { title: "Zero Hidden Charges", sub: "Transparent Fixed Pricing Structure" },
+    { title: "Fast Title Transfer", sub: "Official Society Transfer Assistance" },
+    { title: "Guided Site Visits", sub: "Complimentary On-Ground Tour" },
   ];
 
   return (
@@ -36,12 +36,15 @@ export default function AboutConsultant() {
 
                 <div>
                   <span className="text-xs font-bold text-amber-400 uppercase tracking-widest block mb-1">
-                    Official Consultant
+                    Lead Real Estate Consultant
                   </span>
-                  <h3 className="font-urdu text-3xl font-bold text-white leading-snug">
-                    حافظ احمد رضا – Tahir Brothers Estate & Builders
+                  <h3 className="text-2xl sm:text-3xl font-extrabold text-white leading-snug">
+                    Hafiz Ahmad Raza
                   </h3>
-                  <p className="text-emerald-400 text-xs font-semibold mt-1">
+                  <p className="text-xs font-bold text-amber-400 tracking-wider uppercase mt-1">
+                    Tahir Brothers Estate & Builders
+                  </p>
+                  <p className="text-emerald-400 text-xs font-semibold mt-0.5">
                     Lahore Union Green Specialist
                   </p>
                 </div>
@@ -51,7 +54,7 @@ export default function AboutConsultant() {
                   <div className="flex items-start gap-2.5">
                     <MapPin className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
                     <div>
-                      <span className="text-slate-400 block">دفتر کا پتہ / Office Address:</span>
+                      <span className="text-slate-400 block font-medium">Office Address:</span>
                       <span className="font-bold text-white">Main College Road, Near NFC Society, Lahore</span>
                     </div>
                   </div>
@@ -59,7 +62,7 @@ export default function AboutConsultant() {
                   <div className="flex items-center gap-2.5">
                     <Phone className="w-4 h-4 text-amber-400 shrink-0" />
                     <div>
-                      <span className="text-slate-400 block">رابطہ نمبر / Phone:</span>
+                      <span className="text-slate-400 block font-medium">Direct Contact:</span>
                       <a
                         href="tel:+923001393020"
                         className="font-mono font-bold text-amber-400 text-sm hover:underline"
@@ -76,10 +79,10 @@ export default function AboutConsultant() {
                     href={whatsappUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-full flex items-center justify-center gap-2 py-3.5 px-4 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold transition-all shadow-md"
+                    className="w-full flex items-center justify-center gap-2 py-3.5 px-4 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold transition-all shadow-md text-sm"
                   >
                     <MessageCircle className="w-4 h-4 fill-white/20" />
-                    <span className="font-urdu text-xl">سائٹ وزٹ بُک کریں</span>
+                    <span>Schedule a Site Visit</span>
                   </a>
                 </div>
 
@@ -92,11 +95,11 @@ export default function AboutConsultant() {
             
             <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-100 border border-emerald-300 text-emerald-800 text-xs font-bold">
               <Award className="w-4 h-4 text-emerald-700" />
-              <span>قابلِ اعتماد رئیل اسٹیٹ سروسز</span>
+              <span>Trusted Real Estate Advisory</span>
             </div>
 
-            <h2 className="font-urdu text-4xl sm:text-5xl font-bold text-slate-900 leading-tight">
-              حافظ احمد رضا کے ساتھ شفاف و محفوظ سرمایہ کاری
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight">
+              Transparent & Secure Property Investment with <span className="text-emerald-700">Hafiz Ahmad Raza</span>
             </h2>
 
             <p className="text-slate-600 text-sm sm:text-base leading-relaxed font-sans">
@@ -112,7 +115,7 @@ export default function AboutConsultant() {
                 >
                   <div className="flex items-center gap-2 text-slate-900 font-bold">
                     <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0" />
-                    <span className="font-urdu text-2xl text-emerald-900">{pt.titleUrdu}</span>
+                    <span className="text-base font-bold text-slate-900">{pt.title}</span>
                   </div>
                   <p className="text-xs text-slate-500 font-sans pl-7 font-medium">{pt.sub}</p>
                 </div>
@@ -122,8 +125,8 @@ export default function AboutConsultant() {
             {/* Direct Contact Card Highlight */}
             <div className="p-5 rounded-2xl bg-amber-50 border border-amber-200 flex flex-col sm:flex-row items-center justify-between gap-4">
               <div className="space-y-0.5 text-center sm:text-left">
-                <span className="font-urdu text-2xl font-bold text-amber-950 block">
-                  براہِ راست ڈائریکٹ رابطہ
+                <span className="text-base font-bold text-amber-950 block">
+                  Direct Office Consultation Available
                 </span>
                 <span className="text-xs text-amber-900 font-sans">
                   Main College Road, Near NFC Society, Lahore • +92 300 1393020
