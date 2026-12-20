@@ -54,3 +54,30 @@
 .tabular-nums {
   font-variant-numeric: tabular-nums;
 }
+
+/* Subtle luxury Ken Burns slow zoom for razor-sharp Hero architectural backdrop */
+@keyframes kenBurnsSlow {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  100% {
+    transform: scale(1.075) translate3d(-1%, -0.8%, 0);
+  }
+}
+
+.animate-ken-burns {
+  animation: kenBurnsSlow 22s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-ken-burns {
+    animation: none;
+  }
+}
+
+/* Crisp image edges on deep CAD zoom */
+.cad-crisp-img {
+  image-rendering: -webkit-optimize-contrast;
+}
+

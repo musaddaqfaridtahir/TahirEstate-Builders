@@ -46,41 +46,28 @@ export default function Hero() {
       id="top"
       className="relative bg-[#0B0D10] text-white overflow-hidden border-b border-gold-500/25"
     >
-      {/* Fast Aerial Image on Mobile + Muted Looping Drone Video on Desktop */}
-      <div className="absolute inset-0 z-0">
+      {/* Razor-Sharp High-Resolution Architectural Dusk Aerial + Subtle Ken Burns Motion (Zero Blurry Video!) */}
+      <div className="absolute inset-0 z-0 overflow-hidden">
         <img
           src="/images/hero-bg.webp"
-          alt="Union Town Lahore Aerial View"
+          alt="Luxury urban boulevard, commercial plazas, and modern residential villas at twilight in Lahore"
           fetchPriority="high"
-          className="w-full h-full object-cover opacity-35 md:opacity-30"
+          decoding="async"
+          className="w-full h-full object-cover object-center opacity-55 sm:opacity-60 animate-ken-burns"
         />
-        <video
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="metadata"
-          poster="/images/hero-bg.webp"
-          className="hidden md:block absolute inset-0 w-full h-full object-cover opacity-40"
-        >
-          <source src="/videos/union-town-hero-loop.mp4" type="video/mp4" />
-        </video>
 
-        {/* Luxury Multi-Stop Obsidian Editorial Scrim */}
-        <div className="absolute inset-0 bg-gradient-to-b from-[#0B0D10]/92 via-[#0B0D10]/78 to-[#0B0D10]" />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#0B0D10]/92 via-[#0B0D10]/45 to-[#0B0D10]/85" />
-        <div className="hidden md:block absolute inset-0 bg-arch-grid opacity-45 pointer-events-none" />
+        {/* Rich Obsidian Gradient Scrim: Deep Obsidian on Left & Bottom for Razor-Sharp Typography */}
+        <div className="absolute inset-0 bg-gradient-to-r from-[#0B0D10]/95 via-[#0B0D10]/78 to-[#0B0D10]/45" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#0B0D10] via-[#0B0D10]/45 to-[#0B0D10]/75" />
+        <div className="hidden md:block absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(212,175,55,0.14),transparent_55%)] pointer-events-none" />
       </div>
-
-      {/* Subtle Ambient Gold Glow (Desktop Only for Smooth Mobile Scroll) */}
-      <div className="hidden md:block absolute -top-32 left-1/2 -translate-x-1/2 w-[680px] h-[320px] bg-gold-500/10 rounded-full blur-[110px] pointer-events-none" />
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-12 sm:pt-14 sm:pb-16 lg:pt-20 lg:pb-24">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-12 items-center">
           {/* Left Column: High-Authority Headline & Luxury CTA Hierarchy */}
-          <div className="lg:col-span-8 space-y-5 sm:space-y-7 text-center lg:text-left">
+          <div className="lg:col-span-7 xl:col-span-8 space-y-5 sm:space-y-7 text-center lg:text-left">
             {/* Authority Badge */}
-            <div className="inline-flex items-center justify-center gap-2 px-3.5 sm:px-4 py-1.5 rounded-xl sm:rounded-full bg-[#111419]/90 border border-gold-500/40 shadow-lg max-w-full">
+            <div className="inline-flex items-center justify-center gap-2 px-3.5 sm:px-4 py-1.5 rounded-xl sm:rounded-full bg-[#111419]/90 border border-gold-500/45 shadow-lg max-w-full backdrop-blur-sm">
               <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0" />
               <span className="text-[10px] sm:text-xs font-bold tracking-[0.1em] sm:tracking-[0.14em] uppercase text-gold-300 leading-snug">
                 LDA Approved • Union Town Lahore Advisory
@@ -89,7 +76,7 @@ export default function Hero() {
 
             {/* Sole Page H1 — Editorial Serif Display Headline */}
             <div className="space-y-3 sm:space-y-4">
-              <h1 className="font-serif text-[31px] sm:text-5xl lg:text-[62px] font-bold text-white leading-[1.12] tracking-tight drop-shadow-xl">
+              <h1 className="font-serif text-[31px] sm:text-5xl lg:text-[58px] xl:text-[64px] font-bold text-white leading-[1.1] tracking-tight drop-shadow-xl">
                 The Heart of Urban Lahore.{" "}
                 <span className="text-gold-gradient block sm:inline mt-1 sm:mt-0">
                   Invest in Union Town.
@@ -114,7 +101,7 @@ export default function Hero() {
               </p>
             </div>
 
-            {/* Upgraded Luxury CTA Hierarchy (Tight & Balanced on 390px Mobile) */}
+            {/* Upgraded Luxury CTA Hierarchy */}
             <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center justify-center lg:justify-start gap-2.5 sm:gap-3 pt-1">
               {/* Primary Solid Warm Gold CTA with clean downward arrow */}
               <a
@@ -125,13 +112,13 @@ export default function Hero() {
                 <ArrowDown className="w-4 h-4 shrink-0" />
               </a>
 
-              {/* Secondary Row on Mobile: Refined Obsidian WhatsApp + Compact Ghost Drone Tour */}
+              {/* Secondary Row: Refined Obsidian WhatsApp + Compact Ghost Drone Tour */}
               <div className="grid grid-cols-12 sm:flex items-stretch gap-2.5">
                 <a
                   href={whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="col-span-7 sm:col-span-auto inline-flex items-center justify-center gap-2 px-3.5 sm:px-6 py-3.5 sm:py-4 rounded-xl bg-[#111419]/95 hover:bg-[#171c24] text-white font-bold text-xs sm:text-sm border border-gold-500/45 hover:border-emerald-400/60 shadow-lg transition-all"
+                  className="col-span-7 sm:col-span-auto inline-flex items-center justify-center gap-2 px-3.5 sm:px-6 py-3.5 sm:py-4 rounded-xl bg-[#111419]/92 hover:bg-[#181e28] text-white font-bold text-xs sm:text-sm border border-gold-500/45 hover:border-emerald-400/60 shadow-lg backdrop-blur-sm transition-all"
                 >
                   <MessageCircle className="w-4 h-4 text-emerald-400 fill-emerald-400/15 shrink-0" />
                   <span className="truncate">WhatsApp {SITE_CONFIG.mdName}</span>
@@ -139,7 +126,7 @@ export default function Hero() {
 
                 <a
                   href="#videos"
-                  className="col-span-5 sm:col-span-auto inline-flex items-center justify-center gap-1.5 px-3 sm:px-5 py-3.5 sm:py-4 rounded-xl bg-transparent hover:bg-white/5 text-gold-200 font-semibold text-xs sm:text-sm border border-white/15 hover:border-gold-400/40 transition-colors"
+                  className="col-span-5 sm:col-span-auto inline-flex items-center justify-center gap-1.5 px-3 sm:px-5 py-3.5 sm:py-4 rounded-xl bg-[#0B0D10]/60 hover:bg-white/10 text-gold-200 font-semibold text-xs sm:text-sm border border-white/20 hover:border-gold-400/50 backdrop-blur-sm transition-colors"
                 >
                   <PlayCircle className="w-4 h-4 text-gold-400 shrink-0" />
                   <span className="whitespace-nowrap">Drone Tour</span>
@@ -148,12 +135,12 @@ export default function Hero() {
             </div>
 
             {/* Cleanly Wrapped Mobile Location Chips Row */}
-            <div className="flex flex-col sm:flex-row sm:flex-wrap items-center justify-center lg:justify-start gap-2 sm:gap-x-5 text-xs text-slate-300 pt-0.5">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/[0.04] border border-white/10 max-w-full">
+            <div className="flex flex-col sm:flex-row sm:flex-wrap items-center justify-center lg:justify-start gap-2 sm:gap-x-4 text-xs text-slate-200 pt-0.5">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#0B0D10]/70 border border-white/15 backdrop-blur-sm max-w-full">
                 <MapPin className="w-3.5 h-3.5 text-gold-400 shrink-0" />
                 <span>Touching Wapda Town Ph-II &amp; Kadir Topbas Chowk</span>
               </span>
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/[0.04] border border-white/10">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#0B0D10]/70 border border-white/15 backdrop-blur-sm">
                 <Building2 className="w-3.5 h-3.5 text-gold-400 shrink-0" />
                 <span>Blocks A–F &amp; Overseas Block</span>
               </span>
@@ -161,10 +148,10 @@ export default function Hero() {
           </div>
 
           {/* Right Column: Executive Direct Desk Card */}
-          <div className="lg:col-span-4">
-            <div className="rounded-3xl bg-[#111419]/95 border border-gold-500/35 p-5 sm:p-6 shadow-luxury-dark space-y-4 sm:space-y-5">
+          <div className="lg:col-span-5 xl:col-span-4">
+            <div className="rounded-3xl bg-[#111419]/92 backdrop-blur-md border border-gold-500/40 p-5 sm:p-6 shadow-luxury-dark space-y-4 sm:space-y-5">
               <div className="flex items-center gap-3.5 sm:gap-4">
-                <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl overflow-hidden border-2 border-gold-400/70 shrink-0 shadow-lg">
+                <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl overflow-hidden border-2 border-gold-400/75 shrink-0 shadow-lg">
                   <img
                     src="/images/hafiz-ahmad-raza.webp"
                     alt={`${SITE_CONFIG.mdName} — ${SITE_CONFIG.mdTitle}`}
@@ -201,7 +188,7 @@ export default function Hero() {
                 </li>
                 <li className="flex items-start gap-2">
                   <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
-                  <span>Interactive Colony Map &amp; direct Union Developers booking</span>
+                  <span>Deep-Zoom Official CAD Map &amp; direct Union Developers booking</span>
                 </li>
               </ul>
 
@@ -217,7 +204,7 @@ export default function Hero() {
                   href="#master-plan"
                   className="py-2.5 px-3 rounded-xl bg-gold-500/15 hover:bg-gold-500/25 text-center text-xs font-bold text-gold-300 border border-gold-500/40 transition-colors"
                 >
-                  Colony Map
+                  CAD Master Plan
                 </a>
               </div>
             </div>
@@ -225,12 +212,12 @@ export default function Hero() {
         </div>
 
         {/* Bottom 4-Column Trust Strip */}
-        <div className="mt-9 sm:mt-14 pt-6 sm:pt-8 border-t border-white/10">
+        <div className="mt-9 sm:mt-14 pt-6 sm:pt-8 border-t border-white/15">
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
             {trustKpis.map((item) => (
               <div
                 key={item.value}
-                className="rounded-2xl bg-[#111419]/90 border border-gold-500/20 hover:border-gold-400/50 p-3.5 sm:p-5 transition-colors"
+                className="rounded-2xl bg-[#111419]/88 backdrop-blur-sm border border-gold-500/25 hover:border-gold-400/55 p-3.5 sm:p-5 transition-colors"
               >
                 <div className="text-base sm:text-2xl font-extrabold text-gold-400 tracking-tight leading-snug">
                   {item.value}
@@ -238,7 +225,7 @@ export default function Hero() {
                 <div className="text-xs sm:text-sm font-bold text-white mt-1">
                   {item.label}
                 </div>
-                <div className="text-[11px] text-slate-400 mt-0.5 leading-snug">
+                <div className="text-[11px] text-slate-300 mt-0.5 leading-snug">
                   {item.sub}
                 </div>
               </div>
