@@ -34,3 +34,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# raw client source files (processed web-optimized assets live in /public)
+Tahir Brothers Data/
+

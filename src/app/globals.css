@@ -1,59 +1,56 @@
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&display=swap');
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 :root {
-  --font-inter: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-playfair: "Playfair Display", Georgia, serif;
+  --font-jakarta: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
 
-body {
-  color: #0f172a;
-  background: #f8fafc;
-  font-family: var(--font-inter);
-  overflow-x: hidden;
-  -webkit-font-smoothing: antialiased;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    color: #081426;
+    background-color: #fcfaf6;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
 }
 
-/* Custom scrollbar */
+/* Custom Luxury Scrollbar */
 ::-webkit-scrollbar {
-  width: 10px;
+  width: 9px;
 }
 ::-webkit-scrollbar-track {
-  background: #091210;
+  background: #040a14;
 }
 ::-webkit-scrollbar-thumb {
-  background: #047857;
-  border-radius: 5px;
-  border: 2px solid #091210;
+  background: linear-gradient(180deg, #d4af37 0%, #9a7519 100%);
+  border-radius: 9999px;
+  border: 2px solid #040a14;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #059669;
+  background: #e4c562;
 }
 
-/* Luxury Shadows & Glassmorphism */
-.shadow-luxury {
-  box-shadow: 0 15px 35px -5px rgba(6, 78, 59, 0.1), 0 5px 15px -3px rgba(15, 23, 42, 0.05);
-}
-
-.shadow-gold-lg {
-  box-shadow: 0 10px 30px -5px rgba(217, 119, 6, 0.3);
+/* Architectural Grid Pattern */
+.bg-arch-grid {
+  background-image:
+    linear-gradient(to right, rgba(212, 175, 55, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(212, 175, 55, 0.06) 1px, transparent 1px);
+  background-size: 48px 48px;
 }
 
 .text-gold-gradient {
-  background: linear-gradient(135deg, #fef08a 0%, #f59e0b 50%, #d97706 100%);
+  background: linear-gradient(135deg, #f8ebc0 0%, #d4af37 52%, #b88e24 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
-.text-emerald-gradient {
-  background: linear-gradient(135deg, #a7f3d0 0%, #10b981 50%, #047857 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-/* Metallic Border Effect */
-.border-gold-metallic {
-  border-image: linear-gradient(to right, #f59e0b, #fbbf24, #d97706) 1;
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
 }

@@ -1,121 +1,148 @@
 "use client";
 
 import React from "react";
-import { Building2, ShieldCheck, MapPin, Phone, Clock, MessageCircle } from "lucide-react";
+import { ShieldCheck, MapPin, Phone, Clock, MessageCircle } from "lucide-react";
+import { SITE_CONFIG, buildWhatsAppUrl } from "@/data/unionTownData";
 
 export default function Footer() {
-  const whatsappUrl =
-    "https://wa.me/923001393020?text=Assalam-o-Alaikum%20Hafiz%20Ahmad%20Raza%20Sahib!%20I%20am%20visiting%20Tahir%20Brothers%20Estate%20website.";
+  const whatsappUrl = buildWhatsAppUrl(
+    `Assalam-o-Alaikum ${SITE_CONFIG.mdName} Sahib! I am visiting the Tahir Brothers Estate & Builders website and want information on Union Town Lahore.`
+  );
 
   return (
-    <footer className="bg-slate-950 text-slate-400 text-sm border-t border-slate-900">
+    <footer className="bg-navy-950 text-slate-400 text-sm border-t border-gold-500/20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
-          
-          {/* Column 1: Branding & Description */}
+          {/* Column 1: Brand Identity */}
           <div className="space-y-4">
             <div className="flex items-center gap-3">
-              <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-emerald-800 to-slate-900 flex items-center justify-center text-amber-400 border border-emerald-500/30 shadow-md">
-                <Building2 className="w-6 h-6" />
+              <div className="w-12 h-12 rounded-full p-[2px] bg-gradient-to-tr from-gold-600 via-gold-300 to-gold-500 shrink-0">
+                <img
+                  src="/images/tahir-logo.png"
+                  alt="Tahir Brothers Estate & Builders Logo"
+                  className="w-full h-full rounded-full object-cover bg-white"
+                />
               </div>
               <div>
-                <span className="text-xl font-extrabold text-white uppercase tracking-tight block">
-                  TAHIR BROTHERS
+                <span className="text-lg font-extrabold text-white uppercase tracking-tight block leading-none">
+                  TAHIR <span className="text-gold-400">BROTHERS</span>
                 </span>
-                <span className="text-xs font-bold text-emerald-400 tracking-wider uppercase block">
-                  Estate & Builders
+                <span className="text-[11px] font-bold text-gold-300 tracking-[0.2em] uppercase block mt-1">
+                  Estate &amp; Builders
                 </span>
               </div>
             </div>
 
-            <p className="text-sm font-bold text-amber-400 leading-relaxed">
-              Premier Real Estate Advisory & Turnkey Construction in Lahore
+            <p className="text-xs font-bold text-gold-300 leading-relaxed">
+              Exclusive Union Town Lahore Real Estate Advisory &amp; Turnkey
+              Construction
             </p>
 
-            <p className="text-xs text-slate-400 leading-relaxed font-sans">
-              Official real estate consultants for <strong className="text-slate-200">Lahore Union Green</strong> with 100% legal safety, verified plot allotments, and turnkey house construction.
+            <p className="text-xs text-slate-400 leading-relaxed">
+              Led by Managing Director{" "}
+              <strong className="text-slate-200">{SITE_CONFIG.mdName}</strong> —
+              providing verified LDA-approved residential &amp; Union Downtown
+              commercial bookings on Main Abdul Sattar Edhi Road &amp; Pine Avenue.
             </p>
           </div>
 
-          {/* Column 2: Quick Links */}
-          <div className="space-y-3 font-sans">
-            <h4 className="text-xs font-bold text-white uppercase tracking-wider border-b border-slate-900 pb-2">
-              Quick Links
+          {/* Column 2: Quick Navigation */}
+          <div className="space-y-3">
+            <h4 className="text-xs font-extrabold text-white uppercase tracking-widest border-b border-white/10 pb-2.5">
+              Explore Portal
             </h4>
             <ul className="space-y-2.5 text-xs">
               <li>
-                <a href="#" className="hover:text-emerald-400 transition-colors">Home Page</a>
+                <a href="#plots" className="hover:text-gold-400 transition-colors">
+                  Union Town 2-Year Payment Plans
+                </a>
               </li>
               <li>
-                <a href="#plots" className="hover:text-emerald-400 transition-colors">Lahore Union Green Plots</a>
+                <a href="#calculator" className="hover:text-gold-400 transition-colors">
+                  Cashflow &amp; Schedule Planner
+                </a>
               </li>
               <li>
-                <a href="#calculator" className="hover:text-emerald-400 transition-colors">Installment Calculator</a>
+                <a href="#master-plan" className="hover:text-gold-400 transition-colors">
+                  Official CAD Master Plan
+                </a>
               </li>
               <li>
-                <a href="#consultant" className="hover:text-emerald-400 transition-colors">About Consultant</a>
+                <a href="#videos" className="hover:text-gold-400 transition-colors">
+                  Drone Development Videos
+                </a>
               </li>
               <li>
-                <a href="#construction" className="hover:text-emerald-400 transition-colors">Construction Services</a>
+                <a href="#construction" className="hover:text-gold-400 transition-colors">
+                  House &amp; Plaza Construction
+                </a>
               </li>
               <li>
-                <a href="#contact" className="hover:text-emerald-400 transition-colors">Office & Contact</a>
+                <a href="#director" className="hover:text-gold-400 transition-colors">
+                  Managing Director Desk
+                </a>
               </li>
             </ul>
           </div>
 
-          {/* Column 3: Society & Plot Sizes */}
-          <div className="space-y-3 font-sans">
-            <h4 className="text-xs font-bold text-white uppercase tracking-wider border-b border-slate-900 pb-2">
-              Available Plot Sizes
+          {/* Column 3: Official Plot Tiers */}
+          <div className="space-y-3">
+            <h4 className="text-xs font-extrabold text-white uppercase tracking-widest border-b border-white/10 pb-2.5">
+              Union Town Inventory
             </h4>
             <ul className="space-y-2.5 text-xs">
               <li className="flex justify-between text-slate-300">
                 <span>3 Marla Residential</span>
-                <span className="text-emerald-400 font-bold font-mono">1.35 Million</span>
+                <span className="text-gold-300 font-bold tabular-nums">84.95 Lac</span>
               </li>
               <li className="flex justify-between text-slate-300">
                 <span>5 Marla Residential</span>
-                <span className="text-amber-400 font-bold font-mono">2.10 Million</span>
+                <span className="text-gold-400 font-bold tabular-nums">1.25 Crore</span>
               </li>
               <li className="flex justify-between text-slate-300">
                 <span>10 Marla Residential</span>
-                <span className="text-emerald-400 font-bold font-mono">3.80 Million</span>
+                <span className="text-gold-300 font-bold tabular-nums">2.60 Crore</span>
               </li>
               <li className="flex justify-between text-slate-300">
-                <span>1 Kanal Luxury</span>
-                <span className="text-emerald-400 font-bold font-mono">7.00 Million</span>
+                <span>1 Kanal Residential</span>
+                <span className="text-gold-300 font-bold tabular-nums">4.70 Crore</span>
               </li>
               <li className="flex justify-between text-slate-300">
-                <span>2 Marla Commercial</span>
-                <span className="text-amber-400 font-bold font-mono">3.20 Million</span>
+                <span>2.66M Commercial</span>
+                <span className="text-emerald-400 font-bold tabular-nums">2.50 – 2.70 Cr</span>
+              </li>
+              <li className="flex justify-between text-slate-300">
+                <span>Downtown Commercial</span>
+                <span className="text-gold-400 font-bold tabular-nums">4.50 – 21.5 Cr</span>
               </li>
             </ul>
           </div>
 
-          {/* Column 4: Contact & Location */}
-          <div className="space-y-3 font-sans">
-            <h4 className="text-xs font-bold text-white uppercase tracking-wider border-b border-slate-900 pb-2">
-              Office Details
+          {/* Column 4: Direct Office */}
+          <div className="space-y-3">
+            <h4 className="text-xs font-extrabold text-white uppercase tracking-widest border-b border-white/10 pb-2.5">
+              Office &amp; Direct Line
             </h4>
             <div className="space-y-3 text-xs">
               <div className="flex items-start gap-2 text-slate-300">
-                <MapPin className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
-                <span>Main College Road, Near NFC Society, Lahore</span>
+                <MapPin className="w-4 h-4 text-gold-400 shrink-0 mt-0.5" />
+                <span>{SITE_CONFIG.officeAddressShort}</span>
               </div>
 
               <div className="flex items-center gap-2 text-slate-300">
-                <Clock className="w-4 h-4 text-amber-400 shrink-0" />
-                <span>10:00 AM – 09:00 PM</span>
+                <Clock className="w-4 h-4 text-gold-400 shrink-0" />
+                <span>{SITE_CONFIG.officeHours}</span>
               </div>
 
               <div>
-                <span className="text-slate-400 block text-[11px]">Direct Phone & WhatsApp:</span>
+                <span className="text-slate-400 block text-[11px]">
+                  Managing Director Direct Line:
+                </span>
                 <a
-                  href="tel:+923001393020"
-                  className="font-mono font-bold text-emerald-400 text-sm hover:text-emerald-300"
+                  href={`tel:${SITE_CONFIG.phoneRaw}`}
+                  className="font-bold text-gold-300 text-sm hover:text-gold-200 tabular-nums"
                 >
-                  +92 300 1393020
+                  {SITE_CONFIG.phoneDisplay}
                 </a>
               </div>
 
@@ -124,23 +151,24 @@ export default function Footer() {
                   href={whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white font-bold text-xs shadow-md transition-all"
+                  className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs shadow-md transition-colors"
                 >
                   <MessageCircle className="w-3.5 h-3.5 fill-white/20" />
-                  <span>WhatsApp Consultant</span>
+                  <span>WhatsApp {SITE_CONFIG.mdName}</span>
                 </a>
               </div>
             </div>
           </div>
-
         </div>
 
-        {/* Copyright Bar */}
-        <div className="mt-12 pt-6 border-t border-slate-900 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-4 font-sans">
-          <p>© {new Date().getFullYear()} Tahir Brothers Estate & Builders. All rights reserved.</p>
-          <p className="flex items-center gap-1.5">
-            <span>Lahore Union Green Specialist</span>
+        {/* Bottom Copyright & Legal Bar */}
+        <div className="mt-12 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-4">
+          <p>
+            © {new Date().getFullYear()} {SITE_CONFIG.brandName}. All rights reserved.
+          </p>
+          <p className="flex items-center gap-1.5 text-slate-400">
             <ShieldCheck className="w-4 h-4 text-emerald-500" />
+            <span>Union Town Lahore • LDA Approved Urban Development</span>
           </p>
         </div>
       </div>

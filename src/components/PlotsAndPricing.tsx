@@ -1,249 +1,360 @@
 "use client";
 
 import React, { useState } from "react";
-import { ShieldCheck, MessageCircle, MapPin, Sparkles, Building, ArrowUpRight, Check, CheckCircle2 } from "lucide-react";
+import {
+  ShieldCheck,
+  MessageCircle,
+  CheckCircle2,
+  ArrowUpRight,
+  FileImage,
+  X,
+  Globe,
+  Building2,
+  Calculator,
+} from "lucide-react";
+import {
+  UNION_TOWN_PLOTS,
+  CURRENCIES,
+  CurrencyCode,
+  PlotCategory,
+  UnionTownPlot,
+  SITE_CONFIG,
+  formatMoney,
+  formatCompactPKR,
+  buildWhatsAppUrl,
+} from "@/data/unionTownData";
 
-interface PlotOption {
-  id: string;
-  title: string;
-  sizeEnglish: string;
-  category: "Residential" | "Commercial";
-  totalPrice: string;
-  downPayment: string;
-  monthlyInstallment: string;
-  tag: string;
-  tagColor: string;
-  popular?: boolean;
-}
+type FilterTab = "All" | PlotCategory;
 
 export default function PlotsAndPricing() {
-  const [activeTab, setActiveTab] = useState<"All Plots" | "Residential" | "Commercial">("All Plots");
+  const [activeTab, setActiveTab] = useState<FilterTab>("All");
+  const [currency, setCurrency] = useState<CurrencyCode>("PKR");
+  const [sheetOpen, setSheetOpen] = useState(false);
 
-  const plotListings: PlotOption[] = [
+  const tabs: { key: FilterTab; label: string; count: number }[] = [
+    { key: "All", label: "All Inventory", count: UNION_TOWN_PLOTS.length },
     {
-      id: "ug-3m-res",
-      title: "3 Marla Residential Plot",
-      sizeEnglish: "3 Marla Residential",
-      category: "Residential",
-      totalPrice: "1,350,000",
-      downPayment: "250,000",
-      monthlyInstallment: "15,000",
-      tag: "Budget Friendly",
-      tagColor: "bg-emerald-100 text-emerald-800 border-emerald-300",
+      key: "Residential",
+      label: "Residential Plots",
+      count: UNION_TOWN_PLOTS.filter((p) => p.category === "Residential").length,
     },
     {
-      id: "ug-5m-res",
-      title: "5 Marla Residential Plot",
-      sizeEnglish: "5 Marla Residential",
-      category: "Residential",
-      totalPrice: "2,100,000",
-      downPayment: "350,000",
-      monthlyInstallment: "25,000",
-      tag: "High Demand",
-      tagColor: "bg-amber-500 text-slate-950 border-amber-400 font-extrabold",
-      popular: true,
+      key: "Commercial Block",
+      label: "Overseas & C Commercial",
+      count: UNION_TOWN_PLOTS.filter((p) => p.category === "Commercial Block").length,
     },
     {
-      id: "ug-10m-res",
-      title: "10 Marla Residential Plot",
-      sizeEnglish: "10 Marla Residential",
-      category: "Residential",
-      totalPrice: "3,800,000",
-      downPayment: "600,000",
-      monthlyInstallment: "45,000",
-      tag: "Prime Location",
-      tagColor: "bg-blue-100 text-blue-800 border-blue-300",
-    },
-    {
-      id: "ug-1k-res",
-      title: "1 Kanal Luxury Residential Plot",
-      sizeEnglish: "1 Kanal Luxury Residential",
-      category: "Residential",
-      totalPrice: "7,000,000",
-      downPayment: "1,200,000",
-      monthlyInstallment: "80,000",
-      tag: "Limited Inventory",
-      tagColor: "bg-purple-100 text-purple-800 border-purple-300",
-    },
-    {
-      id: "ug-2m-comm",
-      title: "2 Marla Commercial Plot",
-      sizeEnglish: "2 Marla Commercial",
-      category: "Commercial",
-      totalPrice: "3,200,000",
-      downPayment: "550,000",
-      monthlyInstallment: "40,000",
-      tag: "Main Boulevard Commercial",
-      tagColor: "bg-amber-100 text-amber-900 border-amber-300 font-extrabold",
-      popular: true,
+      key: "Union Downtown",
+      label: "Union Downtown & Pine Ave",
+      count: UNION_TOWN_PLOTS.filter((p) => p.category === "Union Downtown").length,
     },
   ];
 
   const filteredPlots =
-    activeTab === "All Plots"
-      ? plotListings
-      : plotListings.filter((plot) => plot.category === activeTab);
+    activeTab === "All"
+      ? UNION_TOWN_PLOTS
+      : UNION_TOWN_PLOTS.filter((p) => p.category === activeTab);
 
-  const getWhatsAppLink = (plot: PlotOption) => {
-    const text = encodeURIComponent(
-      `Assalam-o-Alaikum Hafiz Ahmad Raza Sahib!\nI would like full details for the ${plot.title} (${plot.sizeEnglish}) in Lahore Union Green.\n- Total Price: PKR ${plot.totalPrice}\n- Down Payment: PKR ${plot.downPayment}\n- Monthly Installment: PKR ${plot.monthlyInstallment}\nPlease share the society map and booking procedure.`
+  const getPlotWhatsAppLink = (plot: UnionTownPlot) =>
+    buildWhatsAppUrl(
+      `Assalam-o-Alaikum ${SITE_CONFIG.mdName} Sahib!\n` +
+        `I am interested in the *${plot.title}* (${plot.subLocation}) in Union Town Lahore.\n` +
+        `- Total Price: ${formatMoney(plot.totalPrice, "PKR")} (${formatCompactPKR(plot.totalPrice)})\n` +
+        `- Down Payment: ${formatMoney(plot.downPayment, "PKR")}\n` +
+        `- ${plot.quarterlyCount} Quarterly Installments: ${formatMoney(plot.quarterlyAmount, "PKR")}\n` +
+        `- Yearly Installment: ${formatMoney(plot.yearlyAmount, "PKR")}\n` +
+        `Please share current availability, plot location on map, and booking procedure.`
     );
-    return `https://wa.me/923001393020?text=${text}`;
-  };
 
   return (
-    <section id="plots" className="py-20 bg-slate-50 relative">
+    <section
+      id="plots"
+      className="py-20 lg:py-24 bg-ivory-50 relative border-b border-ivory-200"
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-12 space-y-4">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-100 border border-emerald-300 text-emerald-800 text-xs font-bold">
-            <ShieldCheck className="w-4 h-4 text-emerald-700" />
-            <span>Lahore Union Green – Plots & Pricing</span>
+        {/* Section Heading */}
+        <div className="text-center max-w-3xl mx-auto mb-10 space-y-4">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-navy-900 text-gold-300 border border-gold-500/40 text-xs font-bold tracking-wider uppercase">
+            <ShieldCheck className="w-4 h-4 text-emerald-400" />
+            <span>Official 2-Year Payment Plan • LDA Approved</span>
           </div>
 
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight">
-            Plot Inventory & Flexible Payment Plans
+          <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-navy-950 tracking-tight">
+            Union Town Lahore Plot Inventory &amp; Pricing
           </h2>
 
-          <p className="text-sm sm:text-base text-slate-600 font-sans">
-            Choose your plot size in <strong className="text-slate-900">Lahore Union Green</strong> with direct consultation from <strong className="text-emerald-800">Hafiz Ahmad Raza</strong>. Complete legal safety and 3-year easy installment schedules.
+          <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+            Verified residential plots (3 Marla to 1 Kanal) and high-yield commercial
+            plots in Overseas Block, C Block, Main Abdul Sattar Edhi Road &amp; 150-ft
+            Pine Avenue. Switch currency for Overseas Pakistani convenience.
           </p>
+        </div>
 
-          {/* Category Filter Tabs */}
-          <div className="flex flex-wrap justify-center items-center gap-2 sm:gap-3 pt-4">
-            {(["All Plots", "Residential", "Commercial"] as const).map((tab) => (
+        {/* Control Bar: Category Filters + Overseas Currency Switcher + Official Rate Sheet */}
+        <div className="bg-white rounded-2xl border border-ivory-200 shadow-luxury p-4 sm:p-5 mb-10 flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-4">
+          {/* Category Filter Pills */}
+          <div className="flex flex-wrap items-center gap-2">
+            {tabs.map((tab) => (
               <button
-                key={tab}
-                onClick={() => setActiveTab(tab)}
-                className={`px-6 py-2 rounded-full text-sm font-bold transition-all duration-300 border ${
-                  activeTab === tab
-                    ? "bg-slate-900 text-amber-400 border-slate-800 shadow-lg scale-105"
-                    : "bg-white text-slate-700 hover:bg-slate-200 border-slate-300"
+                key={tab.key}
+                onClick={() => setActiveTab(tab.key)}
+                className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all border ${
+                  activeTab === tab.key
+                    ? "bg-navy-950 text-gold-300 border-navy-950 shadow-md"
+                    : "bg-ivory-50 text-navy-800 border-ivory-200 hover:border-gold-500/60"
                 }`}
               >
-                {tab}
+                {tab.label}{" "}
+                <span className="opacity-70 text-[11px] ml-0.5">({tab.count})</span>
               </button>
             ))}
           </div>
+
+          {/* Right Controls: Currency Switcher + Rate Sheet Modal Button */}
+          <div className="flex flex-wrap items-center justify-between lg:justify-end gap-3 pt-2 lg:pt-0 border-t lg:border-t-0 border-ivory-200">
+            <div className="flex items-center gap-1.5 bg-ivory-100 p-1 rounded-xl border border-ivory-200">
+              <Globe className="w-3.5 h-3.5 text-navy-700 ml-1.5 mr-0.5 hidden sm:block" />
+              {(Object.keys(CURRENCIES) as CurrencyCode[]).map((code) => (
+                <button
+                  key={code}
+                  onClick={() => setCurrency(code)}
+                  className={`px-2.5 py-1.5 rounded-lg text-xs font-extrabold transition-all ${
+                    currency === code
+                      ? "bg-navy-950 text-gold-300 shadow-sm"
+                      : "text-navy-700 hover:bg-white"
+                  }`}
+                >
+                  {code}
+                </button>
+              ))}
+            </div>
+
+            <button
+              onClick={() => setSheetOpen(true)}
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-gold-100 hover:bg-gold-200 text-navy-950 border border-gold-500/50 text-xs font-extrabold transition-colors"
+            >
+              <FileImage className="w-4 h-4 text-gold-700" />
+              <span>Official Rate Sheet</span>
+            </button>
+          </div>
         </div>
 
-        {/* Plots Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        {currency !== "PKR" && (
+          <p className="text-center text-xs text-slate-500 mb-6 -mt-4">
+            Showing indicative {currency} equivalents (1 {currency} ≈ PKR{" "}
+            {CURRENCIES[currency].ratePerUnit}). Official developer billing is in PKR.
+          </p>
+        )}
+
+        {/* Inventory Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
           {filteredPlots.map((plot) => (
-            <div
+            <article
               key={plot.id}
-              className={`bg-white rounded-3xl border transition-all duration-300 flex flex-col justify-between overflow-hidden group hover:scale-[1.02] ${
-                plot.popular
-                  ? "border-emerald-500 shadow-xl shadow-emerald-950/10 ring-2 ring-emerald-500/20"
-                  : "border-slate-200 shadow-luxury hover:border-emerald-300 hover:shadow-2xl"
+              className={`bg-white rounded-3xl border flex flex-col justify-between overflow-hidden transition-all duration-300 hover:-translate-y-1 ${
+                plot.featured
+                  ? "border-gold-500 shadow-luxury ring-1 ring-gold-500/30"
+                  : "border-ivory-200 shadow-sm hover:shadow-luxury hover:border-gold-400/70"
               }`}
             >
-              {/* Card Header & Badge */}
-              <div className="p-6 sm:p-7 space-y-5">
-                
-                <div className="flex items-center justify-between">
-                  <span className={`px-3 py-1 rounded-full text-xs font-bold border ${plot.tagColor}`}>
-                    {plot.tag}
+              <div className="p-6 space-y-5">
+                {/* Top Badges */}
+                <div className="flex items-center justify-between gap-2">
+                  <span
+                    className={`px-3 py-1 rounded-full text-[11px] font-extrabold tracking-wide uppercase ${
+                      plot.featured
+                        ? "bg-gold-500 text-navy-950"
+                        : "bg-navy-900/5 text-navy-800 border border-navy-900/10"
+                    }`}
+                  >
+                    {plot.badge}
                   </span>
-                  <span className="text-xs font-bold text-slate-500 font-mono bg-slate-100 px-2.5 py-1 rounded-lg">
-                    {plot.sizeEnglish}
+                  <span className="text-xs font-bold text-navy-700 bg-ivory-100 border border-ivory-200 px-2.5 py-1 rounded-lg">
+                    {plot.size}
                   </span>
                 </div>
 
-                {/* Plot Title */}
+                {/* Title & Sublocation */}
                 <div>
-                  <h3 className="text-xl sm:text-2xl font-extrabold text-slate-900 leading-tight group-hover:text-emerald-800 transition-colors">
+                  <h3 className="text-xl font-extrabold text-navy-950 leading-snug">
                     {plot.title}
                   </h3>
-                  <p className="text-xs text-slate-500 font-sans mt-0.5">
-                    Lahore Union Green • 3-Year Flexible Installment Plan
+                  <p className="text-xs text-slate-500 mt-1 font-medium">
+                    {plot.subLocation} • {plot.planDuration}
                   </p>
                 </div>
 
-                {/* Price Breakdown Box */}
-                <div className="bg-slate-950 text-white rounded-2xl p-5 space-y-3 shadow-inner">
-                  {/* Total Price */}
-                  <div className="flex justify-between items-baseline border-b border-slate-800 pb-2.5">
-                    <span className="text-xs font-bold text-slate-400 uppercase tracking-wider">Total Price</span>
-                    <span className="text-xl font-extrabold text-amber-400 font-mono">
-                      PKR {plot.totalPrice}
+                {/* Dark Navy Financial Breakdown Panel */}
+                <div className="bg-navy-950 text-white rounded-2xl p-5 space-y-3 border border-gold-500/20">
+                  <div className="flex items-baseline justify-between gap-2 border-b border-white/10 pb-3">
+                    <div>
+                      <span className="text-[10px] font-bold text-slate-400 uppercase tracking-widest block">
+                        Total Price
+                      </span>
+                      <span className="text-[11px] text-gold-300/90 font-medium">
+                        PKR {formatCompactPKR(plot.totalPrice)}
+                      </span>
+                    </div>
+                    <span className="text-xl sm:text-2xl font-extrabold text-gold-400 tabular-nums">
+                      {formatMoney(plot.totalPrice, currency)}
                     </span>
                   </div>
 
-                  {/* Down Payment */}
-                  <div className="flex justify-between items-baseline text-xs">
-                    <span className="text-slate-300 font-medium">Down Payment (Booking)</span>
-                    <span className="text-emerald-400 font-bold font-mono text-sm">
-                      PKR {plot.downPayment}
-                    </span>
-                  </div>
+                  <div className="space-y-2 text-xs">
+                    <div className="flex justify-between items-center">
+                      <span className="text-slate-300">Down Payment (Booking)</span>
+                      <span className="font-bold text-emerald-400 tabular-nums">
+                        {formatMoney(plot.downPayment, currency)}
+                      </span>
+                    </div>
 
-                  {/* Monthly Installment */}
-                  <div className="flex justify-between items-baseline text-xs">
-                    <span className="text-slate-300 font-medium">Monthly Installment</span>
-                    <span className="text-white font-bold font-mono text-sm">
-                      PKR {plot.monthlyInstallment}
-                    </span>
+                    <div className="flex justify-between items-center">
+                      <span className="text-slate-300">
+                        {plot.quarterlyCount} Quarterly Installments
+                      </span>
+                      <span className="font-bold text-white tabular-nums">
+                        {formatMoney(plot.quarterlyAmount, currency)}
+                      </span>
+                    </div>
+
+                    <div className="flex justify-between items-center">
+                      <span className="text-slate-300">
+                        {plot.yearlyCount} Yearly Installments
+                      </span>
+                      <span className="font-bold text-gold-200 tabular-nums">
+                        {formatMoney(plot.yearlyAmount, currency)}
+                      </span>
+                    </div>
                   </div>
                 </div>
 
-                {/* Key Benefits */}
-                <div className="space-y-2 text-xs text-slate-600 font-sans pt-1">
-                  <div className="flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-                    <span>LDA Approved Location near NFC Society</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-                    <span>Direct allotment with legal title verification</span>
-                  </div>
-                </div>
-
+                {/* Highlights */}
+                <ul className="space-y-2 text-xs text-slate-600">
+                  {plot.highlights.map((hl) => (
+                    <li key={hl} className="flex items-start gap-2">
+                      <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                      <span>{hl}</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
 
-              {/* Card Footer CTA Button */}
-              <div className="p-6 sm:p-7 bg-slate-50 border-t border-slate-100">
+              {/* Card Footer Actions */}
+              <div className="p-5 bg-ivory-50 border-t border-ivory-200 flex items-center gap-2.5">
                 <a
-                  href={getWhatsAppLink(plot)}
+                  href={getPlotWhatsAppLink(plot)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full flex items-center justify-center gap-2 py-3.5 px-4 rounded-2xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold transition-all shadow-md group-hover:shadow-lg text-sm"
+                  className="flex-1 inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-navy-950 hover:bg-navy-800 text-gold-300 font-bold text-xs sm:text-sm transition-colors shadow-md"
                 >
-                  <MessageCircle className="w-4 h-4 fill-white/20" />
-                  <span>Get Details & Map</span>
-                  <ArrowUpRight className="w-4 h-4 opacity-80" />
+                  <MessageCircle className="w-4 h-4 text-emerald-400" />
+                  <span>Book / Verify Plot</span>
+                  <ArrowUpRight className="w-3.5 h-3.5 opacity-80" />
+                </a>
+
+                <a
+                  href="#calculator"
+                  title="Open in Payment Schedule Planner"
+                  className="p-3 rounded-xl bg-white hover:bg-gold-100 text-navy-900 border border-ivory-200 hover:border-gold-500/50 transition-colors"
+                >
+                  <Calculator className="w-4 h-4" />
                 </a>
               </div>
-
-            </div>
+            </article>
           ))}
         </div>
 
-        {/* Custom Inquiry CTA Banner */}
-        <div className="mt-16 bg-gradient-to-r from-slate-950 via-emerald-950 to-slate-950 text-white rounded-3xl p-8 sm:p-10 border border-emerald-600/40 shadow-2xl flex flex-col lg:flex-row items-center justify-between gap-6">
+        {/* High-Net-Worth Commercial / Corner Inventory Banner */}
+        <div className="mt-14 rounded-3xl bg-gradient-to-r from-navy-950 via-navy-900 to-navy-950 text-white p-8 sm:p-10 border border-gold-500/35 shadow-luxury-dark flex flex-col lg:flex-row items-center justify-between gap-6">
           <div className="space-y-2 text-center lg:text-left">
-            <h3 className="text-2xl sm:text-3xl font-extrabold text-amber-400 flex items-center justify-center lg:justify-start gap-2">
-              <Building className="w-7 h-7 text-amber-400" />
-              <span>Looking for a Corner or Main Boulevard Plot?</span>
+            <div className="inline-flex items-center gap-2 text-gold-400 text-xs font-bold uppercase tracking-widest">
+              <Building2 className="w-4 h-4" />
+              <span>Prime Corner, Park-Facing &amp; Pine Avenue Inventory</span>
+            </div>
+            <h3 className="font-serif text-2xl sm:text-3xl font-bold text-white">
+              Seeking a Trophy Plot on Pine Avenue or Main Edhi Road?
             </h3>
-            <p className="text-slate-300 text-sm max-w-2xl font-sans">
-              Hafiz Ahmad Raza provides exclusive access to prime corner plots, 80-ft Main Boulevard commercial units, and verified premium inventory in Lahore Union Green.
+            <p className="text-slate-300 text-sm max-w-2xl">
+              Speak directly with Managing Director{" "}
+              <strong className="text-gold-300">{SITE_CONFIG.mdName}</strong> for
+              corner plots, park-facing residential inventory, cash-rebate options, and
+              priority Union Downtown commercial bookings.
             </p>
           </div>
 
           <a
-            href="https://wa.me/923001393020?text=Assalam-o-Alaikum%20Hafiz%20Ahmad%20Raza%20Sahib!%20I%20would%20like%20information%20regarding%20corner%20and%20main%20boulevard%20plots%20in%20Lahore%20Union%20Green."
+            href={buildWhatsAppUrl(
+              `Assalam-o-Alaikum ${SITE_CONFIG.mdName} Sahib! I want priority details on corner, park-facing, or Pine Avenue commercial plots in Union Town Lahore.`
+            )}
             target="_blank"
             rel="noopener noreferrer"
-            className="shrink-0 px-8 py-4 rounded-2xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-sm shadow-xl shadow-amber-500/20 transition-all flex items-center gap-2"
+            className="shrink-0 inline-flex items-center gap-2.5 px-7 py-4 rounded-xl bg-gradient-to-r from-gold-500 via-gold-400 to-gold-500 hover:brightness-110 text-navy-950 font-extrabold text-sm shadow-gold-glow transition-all"
           >
-            <MessageCircle className="w-5 h-5 fill-slate-950" />
-            <span>Contact Hafiz Ahmad Raza</span>
+            <MessageCircle className="w-4 h-4 fill-navy-950/15" />
+            <span>Speak with Managing Director</span>
           </a>
         </div>
-
       </div>
+
+      {/* Official Rate Sheet Lightbox Modal */}
+      {sheetOpen && (
+        <div
+          className="fixed inset-0 z-50 bg-navy-950/90 backdrop-blur-md flex items-center justify-center p-4"
+          onClick={() => setSheetOpen(false)}
+        >
+          <div
+            className="relative max-w-3xl w-full bg-navy-900 rounded-3xl border border-gold-500/40 p-4 sm:p-6 shadow-luxury-dark max-h-[92vh] flex flex-col"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between gap-4 pb-3 border-b border-white/10">
+              <div>
+                <h4 className="text-base sm:text-lg font-bold text-white">
+                  Union Town Lahore — Official 2-Year Payment Plan
+                </h4>
+                <p className="text-xs text-gold-300">
+                  LDA Approved • Verified by Tahir Brothers Estate &amp; Builders
+                </p>
+              </div>
+              <button
+                onClick={() => setSheetOpen(false)}
+                className="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white"
+                aria-label="Close rate sheet"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            <div className="overflow-auto my-4 rounded-2xl bg-black/30 flex justify-center">
+              <img
+                src="/images/union-town-payment-plan.jpg"
+                alt="Official Union Town Lahore 2-Year Payment Plan Rate Sheet"
+                className="max-h-[68vh] w-auto object-contain rounded-xl"
+              />
+            </div>
+
+            <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-white/10">
+              <a
+                href="/images/union-town-payment-plan.jpg"
+                download="Union-Town-Lahore-Official-Payment-Plan.jpg"
+                className="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-white text-xs font-bold"
+              >
+                Download Rate Sheet
+              </a>
+              <a
+                href={buildWhatsAppUrl(
+                  `Assalam-o-Alaikum ${SITE_CONFIG.mdName} Sahib! I viewed the official Union Town Lahore 2-Year Payment Plan on your website and want to book a plot.`
+                )}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 text-xs font-extrabold"
+              >
+                <MessageCircle className="w-4 h-4" />
+                <span>Inquire on WhatsApp</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   );
 }

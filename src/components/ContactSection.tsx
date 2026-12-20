@@ -1,13 +1,22 @@
 "use client";
 
 import React, { useState } from "react";
-import { MapPin, Phone, Clock, MessageCircle, CheckCircle2, User } from "lucide-react";
+import {
+  MapPin,
+  Phone,
+  Clock,
+  MessageCircle,
+  CheckCircle2,
+  ShieldCheck,
+} from "lucide-react";
+import { SITE_CONFIG, buildWhatsAppUrl } from "@/data/unionTownData";
 
 export default function ContactSection() {
   const [formData, setFormData] = useState({
     name: "",
     phone: "",
-    interest: "Lahore Union Green Residential Plot",
+    cityCountry: "",
+    interest: "5 Marla Residential Plot (PKR 1.25 Cr)",
     message: "",
   });
 
@@ -15,202 +24,274 @@ export default function ContactSection() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    const whatsappMsg = encodeURIComponent(
-      `Assalam-o-Alaikum Hafiz Ahmad Raza Sahib!\nName: ${formData.name}\nPhone: ${formData.phone}\nRequirement: ${formData.interest}\nMessage: ${formData.message}`
-    );
-    window.open(`https://wa.me/923001393020?text=${whatsappMsg}`, "_blank");
+    const whatsappMsg =
+      `Assalam-o-Alaikum ${SITE_CONFIG.mdName} Sahib!\n` +
+      `New Union Town Lahore Inquiry from Tahir Brothers Website:\n` +
+      `• Name: ${formData.name}\n` +
+      `• WhatsApp / Phone: ${formData.phone}\n` +
+      (formData.cityCountry ? `• City / Country: ${formData.cityCountry}\n` : "") +
+      `• Requirement: ${formData.interest}\n` +
+      (formData.message ? `• Message: ${formData.message}` : "");
+
+    window.open(buildWhatsAppUrl(whatsappMsg), "_blank", "noopener,noreferrer");
     setSubmitted(true);
   };
 
   return (
-    <section id="contact" className="py-20 bg-slate-50 relative border-b border-slate-200">
+    <section
+      id="contact"
+      className="py-20 lg:py-24 bg-ivory-50 relative border-b border-ivory-200"
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        {/* Header */}
-        <div className="text-center max-w-3xl mx-auto mb-16 space-y-3">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-100 border border-emerald-300 text-emerald-800 text-xs font-bold">
-            <MapPin className="w-4 h-4 text-emerald-700" />
-            <span>Office Location & Inquiries</span>
+        {/* Heading */}
+        <div className="text-center max-w-3xl mx-auto mb-14 space-y-3">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-navy-900 text-gold-300 border border-gold-500/40 text-xs font-bold tracking-wider uppercase">
+            <MapPin className="w-4 h-4 text-gold-400" />
+            <span>Direct Office &amp; VIP Booking Desk</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight">
-            Get in Touch with Tahir Brothers Estate & Builders
+          <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-navy-950">
+            Connect with {SITE_CONFIG.brandName}
           </h2>
-          <p className="text-sm sm:text-base text-slate-600 font-sans">
-            Visit our main office or send a direct inquiry to Hafiz Ahmad Raza (+92 300 1393020).
+          <p className="text-sm sm:text-base text-slate-600">
+            Visit our sales office in Union Town Lahore or send an instant inquiry
+            directly to Managing Director{" "}
+            <strong className="text-navy-950">{SITE_CONFIG.mdName}</strong>.
           </p>
         </div>
 
-        {/* Contact Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
-          
-          {/* Left Column: Direct Contact Info Card */}
-          <div className="lg:col-span-5 space-y-6">
-            <div className="bg-white rounded-3xl p-7 sm:p-8 border border-slate-200 shadow-luxury space-y-6">
-              
-              <h3 className="text-2xl font-extrabold text-slate-900 border-b border-slate-100 pb-3">
-                Main Office Lahore
-              </h3>
-
-              <div className="space-y-4 font-sans text-sm">
-                
-                <div className="flex items-start gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center justify-center text-emerald-700 shrink-0">
-                    <MapPin className="w-5 h-5" />
-                  </div>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
+          {/* Left: Office Information Card */}
+          <div className="lg:col-span-5">
+            <div className="bg-navy-950 text-white rounded-3xl p-7 sm:p-8 border border-gold-500/30 shadow-luxury-dark space-y-6 h-full flex flex-col justify-between">
+              <div className="space-y-6">
+                <div className="flex items-center gap-3.5 border-b border-white/10 pb-5">
+                  <img
+                    src="/images/tahir-logo.png"
+                    alt="Tahir Brothers Estate & Builders"
+                    className="w-12 h-12 rounded-full border-2 border-gold-400 bg-white shrink-0"
+                  />
                   <div>
-                    <h4 className="text-xs font-bold text-slate-400 uppercase tracking-wider">Office Address</h4>
-                    <p className="font-bold text-slate-900 mt-0.5">
-                      Main College Road, Near NFC Society, Lahore
+                    <h3 className="font-serif text-xl font-bold text-white">
+                      Union Town Lahore Office
+                    </h3>
+                    <p className="text-xs text-gold-300">
+                      Official Sales &amp; Construction Desk
                     </p>
                   </div>
                 </div>
 
-                <div className="flex items-start gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-amber-50 border border-amber-200 flex items-center justify-center text-amber-700 shrink-0">
-                    <Clock className="w-5 h-5" />
+                <div className="space-y-4 text-sm">
+                  <div className="flex items-start gap-3">
+                    <div className="w-10 h-10 rounded-xl bg-gold-500/15 border border-gold-500/30 flex items-center justify-center text-gold-400 shrink-0">
+                      <MapPin className="w-5 h-5" />
+                    </div>
+                    <div>
+                      <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider block">
+                        Office Address
+                      </span>
+                      <p className="font-semibold text-white mt-0.5 text-sm leading-snug">
+                        {SITE_CONFIG.officeAddressDetail}
+                      </p>
+                    </div>
                   </div>
-                  <div>
-                    <h4 className="text-xs font-bold text-slate-400 uppercase tracking-wider">Office Hours</h4>
-                    <p className="font-bold text-slate-900 mt-0.5">
-                      10:00 AM – 09:00 PM (Monday to Sunday)
-                    </p>
+
+                  <div className="flex items-start gap-3">
+                    <div className="w-10 h-10 rounded-xl bg-gold-500/15 border border-gold-500/30 flex items-center justify-center text-gold-400 shrink-0">
+                      <Clock className="w-5 h-5" />
+                    </div>
+                    <div>
+                      <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider block">
+                        Office Hours
+                      </span>
+                      <p className="font-semibold text-white mt-0.5">
+                        {SITE_CONFIG.officeHours}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="flex items-start gap-3">
+                    <div className="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400 shrink-0">
+                      <Phone className="w-5 h-5" />
+                    </div>
+                    <div>
+                      <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider block">
+                        Direct Call / WhatsApp
+                      </span>
+                      <a
+                        href={`tel:${SITE_CONFIG.phoneRaw}`}
+                        className="text-lg font-extrabold text-gold-300 hover:text-gold-200 tabular-nums block mt-0.5"
+                      >
+                        {SITE_CONFIG.phoneDisplay}
+                      </a>
+                    </div>
                   </div>
                 </div>
-
-                <div className="flex items-start gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center justify-center text-emerald-700 shrink-0">
-                    <Phone className="w-5 h-5" />
-                  </div>
-                  <div>
-                    <h4 className="text-xs font-bold text-slate-400 uppercase tracking-wider">Direct Call / WhatsApp</h4>
-                    <a
-                      href="tel:+923001393020"
-                      className="text-lg font-extrabold text-emerald-700 hover:text-emerald-800 font-mono block mt-0.5"
-                    >
-                      +92 300 1393020
-                    </a>
-                  </div>
-                </div>
-
               </div>
 
-              {/* Direct WhatsApp Callout */}
-              <div className="p-4 rounded-2xl bg-slate-950 text-white space-y-2 border border-slate-800">
-                <div className="flex justify-between items-center text-xs">
-                  <span className="text-amber-400 font-bold">Hafiz Ahmad Raza</span>
-                  <span className="text-emerald-400 font-semibold">Lahore Union Green</span>
+              <div className="p-4 rounded-2xl bg-navy-900 border border-gold-500/25 space-y-1.5">
+                <div className="flex items-center justify-between text-xs">
+                  <span className="text-gold-400 font-bold">{SITE_CONFIG.mdName}</span>
+                  <span className="text-emerald-400 font-semibold inline-flex items-center gap-1">
+                    <ShieldCheck className="w-3.5 h-3.5" />
+                    {SITE_CONFIG.mdTitle}
+                  </span>
                 </div>
-                <p className="text-xs text-slate-300 font-sans">
-                  Direct plot allotment, file verification, and booking support.
+                <p className="text-xs text-slate-300">
+                  Direct allotment verification, CAD map marking, site tours &amp;
+                  turnkey construction quotes.
                 </p>
               </div>
-
             </div>
           </div>
 
-          {/* Right Column: Inquiry Form */}
-          <div className="lg:col-span-7 bg-white rounded-3xl p-7 sm:p-8 border border-slate-200 shadow-luxury">
-            
+          {/* Right: Direct WhatsApp Lead Capture Form */}
+          <div className="lg:col-span-7 bg-white rounded-3xl p-7 sm:p-8 border border-ivory-200 shadow-luxury">
             <div className="mb-6">
-              <h3 className="text-2xl font-extrabold text-slate-900">
-                Send a Direct Inquiry to Hafiz Ahmad Raza
+              <h3 className="font-serif text-2xl sm:text-3xl font-bold text-navy-950">
+                Request Official Rates, Map or Site Visit
               </h3>
-              <p className="text-xs text-slate-500 font-sans mt-1">
-                Fill out the form below to initiate a direct WhatsApp conversation.
+              <p className="text-xs sm:text-sm text-slate-500 mt-1">
+                Submit your requirements below to open an instant pre-filled WhatsApp
+                conversation with {SITE_CONFIG.mdName}.
               </p>
             </div>
 
             {submitted ? (
               <div className="p-8 rounded-2xl bg-emerald-50 border border-emerald-200 text-center space-y-3">
                 <CheckCircle2 className="w-12 h-12 text-emerald-600 mx-auto" />
-                <h4 className="text-lg font-bold text-emerald-900">Inquiry Received!</h4>
-                <p className="text-xs text-emerald-800 font-sans">
-                  Opening WhatsApp chat with Hafiz Ahmad Raza (+92 300 1393020)...
+                <h4 className="text-lg font-extrabold text-emerald-950">
+                  Inquiry Ready on WhatsApp!
+                </h4>
+                <p className="text-xs sm:text-sm text-emerald-800">
+                  Connecting you directly with {SITE_CONFIG.mdName} (
+                  {SITE_CONFIG.phoneDisplay})...
                 </p>
                 <button
                   onClick={() => setSubmitted(false)}
-                  className="px-4 py-2 bg-emerald-700 text-white rounded-lg text-xs font-bold"
+                  className="px-5 py-2.5 bg-navy-950 text-gold-300 rounded-xl text-xs font-bold"
                 >
                   Send Another Inquiry
                 </button>
               </div>
             ) : (
-              <form onSubmit={handleSubmit} className="space-y-4 font-sans text-sm">
-                
+              <form onSubmit={handleSubmit} className="space-y-4 text-sm">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
+                    <label className="block text-xs font-bold text-navy-900 uppercase tracking-wider mb-1.5">
                       Your Full Name *
                     </label>
                     <input
                       type="text"
                       required
-                      placeholder="e.g. Ali Raza"
+                      placeholder="e.g. Muhammad Usman"
                       value={formData.name}
-                      onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                      className="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none"
+                      onChange={(e) =>
+                        setFormData({ ...formData, name: e.target.value })
+                      }
+                      className="w-full px-4 py-3 rounded-xl border border-ivory-200 bg-ivory-50/50 focus:bg-white focus:ring-2 focus:ring-gold-500 focus:border-gold-500 outline-none transition-all"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
-                      WhatsApp Contact Number *
+                    <label className="block text-xs font-bold text-navy-900 uppercase tracking-wider mb-1.5">
+                      WhatsApp / Phone Number *
                     </label>
                     <input
                       type="tel"
                       required
-                      placeholder="0300 1234567"
+                      placeholder="+92 300 1234567 / +44 / +971"
                       value={formData.phone}
-                      onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                      className="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none"
+                      onChange={(e) =>
+                        setFormData({ ...formData, phone: e.target.value })
+                      }
+                      className="w-full px-4 py-3 rounded-xl border border-ivory-200 bg-ivory-50/50 focus:bg-white focus:ring-2 focus:ring-gold-500 focus:border-gold-500 outline-none transition-all"
                     />
                   </div>
                 </div>
 
-                <div>
-                  <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
-                    Requirement Category
-                  </label>
-                  <select
-                    value={formData.interest}
-                    onChange={(e) => setFormData({ ...formData, interest: e.target.value })}
-                    className="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none"
-                  >
-                    <option value="Lahore Union Green Residential Plot">3 / 5 / 10 Marla Residential Plot</option>
-                    <option value="Lahore Union Green Commercial Plot">Commercial Plot (Main Boulevard)</option>
-                    <option value="House Construction Consultation">House Construction (Grey Structure / Turnkey)</option>
-                    <option value="Site Visit Request">Schedule Free Guided Site Visit</option>
-                  </select>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label className="block text-xs font-bold text-navy-900 uppercase tracking-wider mb-1.5">
+                      City / Country (Optional)
+                    </label>
+                    <input
+                      type="text"
+                      placeholder="e.g. Lahore, Dubai, London"
+                      value={formData.cityCountry}
+                      onChange={(e) =>
+                        setFormData({ ...formData, cityCountry: e.target.value })
+                      }
+                      className="w-full px-4 py-3 rounded-xl border border-ivory-200 bg-ivory-50/50 focus:bg-white focus:ring-2 focus:ring-gold-500 focus:border-gold-500 outline-none transition-all"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-bold text-navy-900 uppercase tracking-wider mb-1.5">
+                      Requirement Category
+                    </label>
+                    <select
+                      value={formData.interest}
+                      onChange={(e) =>
+                        setFormData({ ...formData, interest: e.target.value })
+                      }
+                      className="w-full px-4 py-3 rounded-xl border border-ivory-200 bg-ivory-50/50 focus:bg-white focus:ring-2 focus:ring-gold-500 focus:border-gold-500 outline-none transition-all"
+                    >
+                      <option value="3 Marla Residential Plot (PKR 84.95 Lac)">
+                        3 Marla Residential (PKR 84.95 Lac)
+                      </option>
+                      <option value="5 Marla Residential Plot (PKR 1.25 Cr)">
+                        5 Marla Residential (PKR 1.25 Crore)
+                      </option>
+                      <option value="10 Marla Residential Plot (PKR 2.60 Cr)">
+                        10 Marla Residential (PKR 2.60 Crore)
+                      </option>
+                      <option value="1 Kanal Residential Plot (PKR 4.70 Cr)">
+                        1 Kanal Residential (PKR 4.70 Crore)
+                      </option>
+                      <option value="2.66 Marla Commercial (Overseas / C Block)">
+                        2.66 Marla Commercial (Overseas / C Block)
+                      </option>
+                      <option value="Union Downtown Commercial (4 / 6 / 8 / 10 Marla)">
+                        Union Downtown / Pine Ave Commercial (4–10 Marla)
+                      </option>
+                      <option value="House / Plaza Construction (Grey or Turnkey)">
+                        House / Commercial Plaza Construction
+                      </option>
+                      <option value="Guided Site Visit / Overseas Video Tour">
+                        Schedule Site Visit / Live Video Tour
+                      </option>
+                    </select>
+                  </div>
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
-                    Your Message / Specific Requirements
+                  <label className="block text-xs font-bold text-navy-900 uppercase tracking-wider mb-1.5">
+                    Specific Message or Preferred Block
                   </label>
                   <textarea
-                    rows={4}
-                    placeholder="Tell us about your preferred plot size, installment budget, or timeline..."
+                    rows={3}
+                    placeholder="Mention preferred block (A–E or Overseas), cash vs 2-year installment preference, or construction area..."
                     value={formData.message}
-                    onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                    className="w-full p-4 rounded-xl border border-slate-300 focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none"
-                  ></textarea>
+                    onChange={(e) =>
+                      setFormData({ ...formData, message: e.target.value })
+                    }
+                    className="w-full p-4 rounded-xl border border-ivory-200 bg-ivory-50/50 focus:bg-white focus:ring-2 focus:ring-gold-500 focus:border-gold-500 outline-none transition-all"
+                  />
                 </div>
 
                 <button
                   type="submit"
-                  className="w-full flex items-center justify-center gap-2 py-4 px-6 rounded-2xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold transition-all shadow-md text-sm"
+                  className="w-full inline-flex items-center justify-center gap-2.5 py-4 px-6 rounded-xl bg-navy-950 hover:bg-navy-800 text-gold-300 font-extrabold text-sm shadow-luxury transition-colors"
                 >
-                  <MessageCircle className="w-4 h-4 fill-white/20" />
-                  <span>Send Message via WhatsApp (+92 300 1393020)</span>
+                  <MessageCircle className="w-4 h-4 text-emerald-400" />
+                  <span>
+                    Send Direct Inquiry via WhatsApp ({SITE_CONFIG.phoneDisplay})
+                  </span>
                 </button>
-
               </form>
             )}
-
           </div>
-
         </div>
-
       </div>
     </section>
   );

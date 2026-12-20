@@ -1,127 +1,232 @@
 "use client";
 
 import React from "react";
-import { Sparkles, MessageCircle, ArrowDown, ShieldCheck, MapPin, Award, CheckCircle2, Phone } from "lucide-react";
+import {
+  ShieldCheck,
+  MessageCircle,
+  ArrowDownRight,
+  MapPin,
+  Building2,
+  PlayCircle,
+  CheckCircle2,
+} from "lucide-react";
+import { SITE_CONFIG, buildWhatsAppUrl } from "@/data/unionTownData";
 
 export default function Hero() {
-  const whatsappUrl =
-    "https://wa.me/923001393020?text=Assalam-o-Alaikum%20Hafiz%20Ahmad%20Raza%20Sahib!%20I%20would%20like%20information%20regarding%20Lahore%20Union%20Green%20plots%20%26%20installment%20plans.";
+  const whatsappUrl = buildWhatsAppUrl(
+    `Assalam-o-Alaikum ${SITE_CONFIG.mdName} Sahib! I would like official pricing, block availability, and booking details for Union Town Lahore.`
+  );
 
-  const metrics = [
+  const trustKpis = [
     {
-      value: "100%",
-      label: "Secure File Transfer",
-      subtext: "Complete Legal Verification",
+      value: "LDA Approved",
+      label: "100% Legal NOC",
+      sub: "Verified Urban Land Title",
     },
     {
-      value: "3 Years",
+      value: "2-Year Plan",
       label: "Flexible Installments",
-      subtext: "Convenient Monthly Schedule",
+      sub: "Quarterly & Yearly Schedule",
     },
     {
-      value: "Prime",
-      label: "Main College Road / NFC",
-      subtext: "LDA Approved Location",
+      value: "150-ft Pine Ave",
+      label: "Dual Road Access",
+      sub: "& Main Abdul Sattar Edhi Rd",
     },
     {
-      value: "Direct",
-      label: "Transparent Deals",
-      subtext: "Zero Hidden Charges",
+      value: "Direct Pay Order",
+      label: "Safe Transparent Deal",
+      sub: "In Favor of Union Developers",
     },
   ];
 
   return (
-    <section className="relative bg-gradient-to-b from-[#040e0b] via-[#091814] to-[#050d18] text-white overflow-hidden py-16 lg:py-24 border-b border-emerald-900/60">
-      {/* Background Subtle Gold Pattern & Ambient Radial Glows */}
-      <div 
-        className="absolute inset-0 opacity-20 pointer-events-none"
-        style={{
-          backgroundImage: `radial-gradient(circle, #f59e0b 1px, transparent 1px)`,
-          backgroundSize: '36px 36px'
-        }}
-      ></div>
-      <div className="absolute -top-24 right-1/4 w-[600px] h-[600px] bg-emerald-600/20 rounded-full blur-[120px] pointer-events-none"></div>
-      <div className="absolute bottom-0 left-1/4 w-[500px] h-[500px] bg-amber-500/15 rounded-full blur-[120px] pointer-events-none"></div>
+    <section
+      id="top"
+      className="relative bg-navy-950 text-white overflow-hidden border-b border-gold-500/25"
+    >
+      {/* Muted Looping Official Union Town Aerial Drone Footage */}
+      <div className="absolute inset-0 z-0">
+        <video
+          autoPlay
+          muted
+          loop
+          playsInline
+          poster="/images/drone-poster.jpg"
+          className="w-full h-full object-cover opacity-40 scale-105"
+        >
+          <source src="/videos/union-town-hero-loop.mp4" type="video/mp4" />
+        </video>
+        {/* Luxury Multi-Stop Editorial Scrim */}
+        <div className="absolute inset-0 bg-gradient-to-b from-navy-950/90 via-navy-950/75 to-navy-950" />
+        <div className="absolute inset-0 bg-gradient-to-r from-navy-950/90 via-navy-950/40 to-navy-950/85" />
+        <div className="absolute inset-0 bg-arch-grid opacity-50 pointer-events-none" />
+      </div>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-16">
-        
-        {/* Main Hero Header Box */}
-        <div className="text-center max-w-5xl mx-auto space-y-8">
-          
-          {/* Top Badge */}
-          <div className="inline-flex items-center justify-center gap-2.5 px-6 py-2 rounded-full bg-[#082218]/90 border border-amber-500/40 text-amber-300 shadow-xl shadow-emerald-950/80 backdrop-blur-md">
-            <Sparkles className="w-4 h-4 text-amber-400 animate-pulse" />
-            <span className="text-xs sm:text-sm font-bold text-amber-300 tracking-wider uppercase font-sans">
-              Hafiz Ahmad Raza – Lahore Union Green Specialist
-            </span>
-          </div>
+      {/* Subtle Ambient Gold Glow */}
+      <div className="absolute -top-32 left-1/2 -translate-x-1/2 w-[720px] h-[360px] bg-gold-500/10 rounded-full blur-[130px] pointer-events-none" />
 
-          {/* Main English Heading */}
-          <div className="space-y-6">
-            <h1 className="text-4xl sm:text-6xl lg:text-7xl font-extrabold text-white tracking-tight leading-[1.15] drop-shadow-xl">
-              Secure Real Estate Investment & <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-amber-400 to-emerald-400">Luxury Living in Lahore</span>
-            </h1>
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-16 lg:pt-20 lg:pb-24">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          {/* Left Column: High-Authority Headline & Conversion CTAs */}
+          <div className="lg:col-span-8 space-y-7 text-center lg:text-left">
+            {/* Authority Badge */}
+            <div className="inline-flex flex-wrap items-center justify-center lg:justify-start gap-2 px-4 py-1.5 rounded-full bg-navy-900/90 border border-gold-500/40 backdrop-blur-md shadow-lg">
+              <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0" />
+              <span className="text-[11px] sm:text-xs font-bold tracking-[0.14em] uppercase text-gold-300">
+                LDA Approved • Union Town Lahore • Exclusive Advisory
+              </span>
+            </div>
 
-            {/* Subtitle Container */}
-            <div className="max-w-4xl mx-auto bg-slate-900/90 border border-slate-800 p-6 sm:p-8 rounded-3xl backdrop-blur-xl shadow-2xl space-y-3">
-              <div className="flex items-center justify-center">
-                <span className="text-xl sm:text-2xl font-black tracking-widest uppercase text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-amber-400 to-emerald-400">
-                  TAHIR BROTHERS ESTATE & BUILDERS
+            {/* Editorial Serif Display Headline */}
+            <div className="space-y-4">
+              <h1 className="font-serif text-4xl sm:text-5xl lg:text-[64px] font-bold text-white leading-[1.08] tracking-tight drop-shadow-xl">
+                The Heart of Urban Lahore.{" "}
+                <span className="text-gold-gradient block sm:inline">
+                  Invest in Union Town.
                 </span>
-              </div>
-              <p className="text-base sm:text-xl text-slate-200 font-medium leading-relaxed text-center">
-                Offering 3 Marla, 5 Marla, 10 Marla & Prime Commercial Plots in <strong className="text-white">Lahore Union Green</strong> on 3-Year Flexible Monthly Installment Plans.
+              </h1>
+
+              <p className="text-base sm:text-lg text-slate-200 max-w-2xl mx-auto lg:mx-0 leading-relaxed font-normal">
+                Official sales &amp; construction consultancy by{" "}
+                <strong className="text-white font-bold">
+                  {SITE_CONFIG.brandName}
+                </strong>
+                . Explore{" "}
+                <strong className="text-gold-300 font-semibold">
+                  3, 5, 10 Marla &amp; 1 Kanal Residential
+                </strong>{" "}
+                and{" "}
+                <strong className="text-gold-300 font-semibold">
+                  Union Downtown Commercial
+                </strong>{" "}
+                plots on Main Abdul Sattar Edhi Road &amp; 150-ft Pine Avenue with
+                official 2-Year Payment Plans.
               </p>
+            </div>
+
+            {/* Dual Luxury CTA Buttons */}
+            <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5 pt-1">
+              <a
+                href="#plots"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-xl bg-gradient-to-r from-gold-500 via-gold-400 to-gold-500 hover:brightness-110 text-navy-950 font-extrabold text-sm tracking-wide shadow-gold-glow transition-all hover:-translate-y-0.5"
+              >
+                <span>View Official 2-Year Rates</span>
+                <ArrowDownRight className="w-4 h-4" />
+              </a>
+
+              <a
+                href={whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm border border-emerald-400/40 shadow-xl transition-all hover:-translate-y-0.5"
+              >
+                <MessageCircle className="w-4 h-4 fill-white/20" />
+                <span>WhatsApp {SITE_CONFIG.mdName}</span>
+              </a>
+
+              <a
+                href="#videos"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-4 rounded-xl bg-white/5 hover:bg-white/10 text-gold-200 font-semibold text-sm border border-white/15 backdrop-blur-md transition-colors"
+              >
+                <PlayCircle className="w-4 h-4 text-gold-400" />
+                <span>Site Drone Tour</span>
+              </a>
+            </div>
+
+            {/* Subtle Location Proof Line */}
+            <div className="flex flex-wrap items-center justify-center lg:justify-start gap-x-6 gap-y-2 text-xs text-slate-300 pt-1">
+              <span className="inline-flex items-center gap-1.5">
+                <MapPin className="w-3.5 h-3.5 text-gold-400" />
+                Touching Wapda Town Ph-II &amp; Kadir Topbas Chowk
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <Building2 className="w-3.5 h-3.5 text-gold-400" />
+                Blocks A–F &amp; Overseas Block
+              </span>
             </div>
           </div>
 
-          {/* Call to Action Buttons */}
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4">
-            {/* Primary Button */}
-            <a
-              href={whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 py-4 rounded-2xl bg-gradient-to-r from-emerald-600 via-emerald-500 to-emerald-600 hover:from-emerald-500 hover:to-emerald-400 text-white font-extrabold text-sm sm:text-base shadow-xl shadow-emerald-950/80 hover:scale-[1.03] transition-all border border-emerald-400/40 group"
-            >
-              <MessageCircle className="w-5 h-5 fill-white/20 group-hover:rotate-12 transition-transform" />
-              <span>WhatsApp Direct Chat (+92 300 1393020)</span>
-            </a>
+          {/* Right Column: Executive Direct Desk Card */}
+          <div className="lg:col-span-4">
+            <div className="rounded-3xl bg-navy-900/85 backdrop-blur-xl border border-gold-500/35 p-6 shadow-luxury-dark space-y-5">
+              <div className="flex items-center gap-4">
+                <div className="w-16 h-16 rounded-2xl overflow-hidden border-2 border-gold-400/70 shrink-0 shadow-lg">
+                  <img
+                    src="/images/hafiz-ahmad-raza.jpg"
+                    alt={`${SITE_CONFIG.mdName} — ${SITE_CONFIG.mdTitle}`}
+                    className="w-full h-full object-cover object-top"
+                  />
+                </div>
+                <div>
+                  <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-gold-400 block">
+                    {SITE_CONFIG.mdTitle}
+                  </span>
+                  <h2 className="text-lg font-extrabold text-white leading-tight">
+                    {SITE_CONFIG.mdName}
+                  </h2>
+                  <p className="text-xs text-slate-300 mt-0.5">
+                    Union Town Lahore Specialist
+                  </p>
+                </div>
+              </div>
 
-            {/* Secondary Button */}
-            <a
-              href="#plots"
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 rounded-2xl bg-slate-900/90 hover:bg-slate-800 text-amber-400 font-bold text-sm sm:text-base border border-amber-500/40 hover:border-amber-400 transition-all group shadow-lg"
-            >
-              <span>Explore Payment Plans</span>
-              <ArrowDown className="w-5 h-5 text-amber-400 group-hover:translate-y-1 transition-transform" />
-            </a>
+              <div className="h-px bg-gradient-to-r from-transparent via-gold-500/40 to-transparent" />
+
+              <ul className="space-y-2.5 text-xs text-slate-200">
+                <li className="flex items-start gap-2">
+                  <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+                  <span>Verified Residential (84.95 Lac – 4.70 Cr) &amp; Commercial (2.50 Cr – 21.50 Cr)</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+                  <span>Live WhatsApp video site tour for Overseas Pakistanis</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+                  <span>Official CAD Master Plan &amp; direct Union Developers booking</span>
+                </li>
+              </ul>
+
+              <div className="grid grid-cols-2 gap-2.5 pt-1">
+                <a
+                  href={`tel:${SITE_CONFIG.phoneRaw}`}
+                  className="py-2.5 px-3 rounded-xl bg-white/10 hover:bg-white/15 text-center text-xs font-bold text-white border border-white/15 transition-colors tabular-nums"
+                >
+                  Call Direct
+                </a>
+                <a
+                  href="#master-plan"
+                  className="py-2.5 px-3 rounded-xl bg-gold-500/15 hover:bg-gold-500/25 text-center text-xs font-bold text-gold-300 border border-gold-500/40 transition-colors"
+                >
+                  Master Plan
+                </a>
+              </div>
+            </div>
           </div>
-
         </div>
 
-        {/* Metrics Bar (4 Columns Desktop, 2 Columns Mobile) */}
-        <div className="pt-8 border-t border-slate-800/80">
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
-            {metrics.map((metric, idx) => (
+        {/* Bottom 4-Column Trust Strip */}
+        <div className="mt-14 pt-8 border-t border-white/10">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+            {trustKpis.map((item) => (
               <div
-                key={idx}
-                className="bg-slate-900/90 border border-slate-800 hover:border-emerald-500/60 rounded-2xl p-5 text-center transition-all duration-300 hover:shadow-2xl hover:shadow-emerald-950/60 backdrop-blur-md group"
+                key={item.value}
+                className="rounded-2xl bg-navy-900/75 backdrop-blur-md border border-gold-500/20 hover:border-gold-400/50 p-4 sm:p-5 transition-colors"
               >
-                <div className="text-3xl sm:text-4xl font-extrabold text-amber-400 font-mono tracking-tight group-hover:scale-105 transition-transform">
-                  {metric.value}
+                <div className="text-lg sm:text-2xl font-extrabold text-gold-400 tracking-tight">
+                  {item.value}
                 </div>
-                <div className="text-base sm:text-lg font-bold text-white mt-1">
-                  {metric.label}
+                <div className="text-xs sm:text-sm font-bold text-white mt-1">
+                  {item.label}
                 </div>
-                <div className="text-xs text-emerald-400 tracking-wide uppercase mt-0.5 font-semibold">
-                  {metric.subtext}
+                <div className="text-[11px] text-slate-400 mt-0.5">
+                  {item.sub}
                 </div>
               </div>
             ))}
           </div>
         </div>
-
       </div>
     </section>
   );
