@@ -51,6 +51,9 @@ export const SITE_CONFIG = {
   officeAddressDetail:
     "Union Town Lahore (Main Abdul Sattar Edhi Road & 150-ft Pine Avenue Corridor), Lahore, Pakistan",
   officeHours: "10:00 AM – 09:00 PM (7 Days a Week)",
+  ldaVerificationUrl: "https://lda.gop.pk/approved-schemes",
+  ldaVerificationNote:
+    "LDA Approved Revised Layout — 1,532.3 Kanal, Mouza Khamba, Blocks A–G",
   googleMapsEmbedUrl:
     "https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d3403.9342980626784!2d74.24676127560852!3d31.443475674249353!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zMzHCsDI2JzM2LjUiTiA3NMKwMTQnNTcuNiJF!5e0!3m2!1sen!2s!4v1797757284234!5m2!1sen!2s",
   googleMapsDirectUrl:
@@ -95,12 +98,12 @@ export interface UnionTownPlot {
 }
 
 export const UNION_TOWN_PLOTS: UnionTownPlot[] = [
-  // RESIDENTIAL (2-Year Plan — 6 Quarterly + 2 Yearly)
+  // RESIDENTIAL (2-Year Plan — 6 Quarterly + 2 Yearly) — VERIFIED EXACT FIGURES
   {
     id: "res-3m",
     title: "3 Marla Residential Plot",
     size: "3 Marla",
-    subLocation: "Blocks A – E • Union Town Lahore",
+    subLocation: "Blocks A – F • Union Town Lahore",
     category: "Residential",
     planDuration: "2-Year Plan",
     downPayment: 2_795_000,
@@ -120,7 +123,7 @@ export const UNION_TOWN_PLOTS: UnionTownPlot[] = [
     id: "res-5m",
     title: "5 Marla Residential Plot",
     size: "5 Marla",
-    subLocation: "Blocks A – E • Union Town Lahore",
+    subLocation: "Blocks A – F • Union Town Lahore",
     category: "Residential",
     planDuration: "2-Year Plan",
     downPayment: 3_995_000,
@@ -134,14 +137,14 @@ export const UNION_TOWN_PLOTS: UnionTownPlot[] = [
     highlights: [
       "Highest resale liquidity in Union Town",
       "Steps from mosques, parks & 150-ft Pine Avenue",
-      "Fast-track development across Blocks A–E",
+      "Fast-track development across Blocks A–F",
     ],
   },
   {
     id: "res-10m",
     title: "10 Marla Residential Plot",
     size: "10 Marla",
-    subLocation: "Prime Family Sectors • Union Town",
+    subLocation: "Prime Family Sectors (Blocks A – F)",
     category: "Residential",
     planDuration: "2-Year Plan",
     downPayment: 8_495_000,
@@ -174,7 +177,7 @@ export const UNION_TOWN_PLOTS: UnionTownPlot[] = [
     highlights: [
       "Ultra-limited 1 Kanal residential inventory",
       "Prestige address in central urban Lahore",
-      "5 mins from Johar Town & Emporium Mall",
+      "6 mins from Johar Town & Emporium Mall",
     ],
   },
 
@@ -365,11 +368,16 @@ export const UNION_TOWN_PLOTS: UnionTownPlot[] = [
   },
 ];
 
+export type ZoneCategory = "residential" | "commercial";
+
 export interface BlockStatus {
   id: string;
   name: string;
+  shortLabel: string;
+  zoneType: ZoneCategory;
   status: string;
   progress: number;
+  availableSizes: string;
   highlight: string;
   details: string[];
 }
@@ -378,8 +386,11 @@ export const UNION_TOWN_BLOCKS: BlockStatus[] = [
   {
     id: "block-a",
     name: "Block A",
+    shortLabel: "Block A",
+    zoneType: "residential",
     status: "Rapid Infrastructure & Customer Support Center",
     progress: 82,
+    availableSizes: "3, 5, 10 Marla Residential",
     highlight: "Direct access from Main Entrance Kadir Topbas Chowk & Pine Avenue",
     details: [
       "Road network cutting, sewerage & underground infrastructure underway",
@@ -390,8 +401,11 @@ export const UNION_TOWN_BLOCKS: BlockStatus[] = [
   {
     id: "block-b",
     name: "Block B",
+    shortLabel: "Block B",
+    zoneType: "residential",
     status: "Operational Site Office & Corporate HQ",
     progress: 90,
+    availableSizes: "5, 10 Marla & 1 Kanal Residential",
     highlight: "Active Site Office, green lawns & Union Town Corporate Office",
     details: [
       "Union Town Site Office fully operational with manicured lawns",
@@ -402,8 +416,11 @@ export const UNION_TOWN_BLOCKS: BlockStatus[] = [
   {
     id: "block-c",
     name: "Block C",
+    shortLabel: "Block C",
+    zoneType: "residential",
     status: "Road Carpeting & 2.66M Commercial Hub",
     progress: 78,
+    availableSizes: "3, 5, 10 Marla Res & 2.66M Comm",
     highlight: "Heavy machinery active on main roads & C-Block Commercial",
     details: [
       "Road leveling, base compaction & asphalt carpeting in progress",
@@ -414,37 +431,76 @@ export const UNION_TOWN_BLOCKS: BlockStatus[] = [
   {
     id: "block-d",
     name: "Block D",
+    shortLabel: "Block D",
+    zoneType: "residential",
     status: "Vertical Commercial Construction Active",
     progress: 76,
+    availableSizes: "5, 10 Marla Res & Boulevard Plazas",
     highlight: "Multi-story commercial grey structures already rising on ground",
     details: [
       "Multi-story commercial plazas actively under vertical construction",
       "Direct frontage along Main Boulevard & Clock Tower axis",
-      "High-demand residential & mixed-use corridor",
+      "High-demand residential & mixed-use corridor adjacent to Wapda Town Ph-II",
     ],
   },
   {
     id: "block-e",
     name: "Block E",
+    shortLabel: "Block E",
+    zoneType: "residential",
     status: "Community Park Inaugurated & Operational",
     progress: 92,
+    availableSizes: "5, 10 Marla & 1 Kanal Residential",
     highlight: "Lush E-Block Community Park already inaugurated & landscaped",
     details: [
       "E-Block Community Park inaugurated (walking tracks, greenery & seating)",
       "Illuminated night boulevard & fully operational street lights",
-      "Dedicated E-Block Mosque & prime residential plots",
+      "Dedicated E-Block Mosque & prime park-facing residential plots",
+    ],
+  },
+  {
+    id: "block-f",
+    name: "Block F",
+    shortLabel: "Block F",
+    zoneType: "residential",
+    status: "Central Residential Expansion & Street Grading",
+    progress: 72,
+    availableSizes: "3, 5 & 10 Marla Residential",
+    highlight: "Centrally positioned between Block C, Block E & Eden Palace Villas",
+    details: [
+      "Plot demarcation, street grading & sewerage trunk laying active",
+      "Walking distance to C-Block Mosque, E-Block Community Park & Commercial Spine",
+      "High-appreciation central residential enclave surrounded by mature sectors",
     ],
   },
   {
     id: "overseas",
     name: "Overseas Block",
+    shortLabel: "Overseas",
+    zoneType: "residential",
     status: "Exclusive Overseas Enclave & 2.66M Commercial",
     progress: 74,
+    availableSizes: "5, 10 Marla Res & 2.66M Commercial",
     highlight: "Tailored for Overseas Pakistanis in UK, UAE, USA, KSA & Europe",
     details: [
       "Dedicated 2.66 Marla Commercial on 8 quarterly installments",
-      "Adjacent to Wapda Town Ph-II & Eden Palace Villas",
+      "Adjacent to Wapda Town Ph-II & Khayaban-e-Jinnah corridor",
       "Remote booking & biometric verification support via Tahir Brothers",
+    ],
+  },
+  {
+    id: "union-downtown",
+    name: "Union Downtown Spine",
+    shortLabel: "Downtown",
+    zoneType: "commercial",
+    status: "2.5 km Flagship Commercial Corridor",
+    progress: 85,
+    availableSizes: "4, 6, 8 & 10 Marla Commercial",
+    highlight: "Main Abdul Sattar Edhi Road & 150-ft Pine Avenue trophy commercial belt",
+    details: [
+      "Multi-story commercial plaza & corporate tower frontage",
+      "Direct dual-road visibility connecting Kadir Topbas Chowk to Edhi Road",
+      "Official 2-year commercial plans from PKR 4.50 Cr to 21.50 Cr",
     ],
   },
 ];
@@ -462,7 +518,7 @@ export const SAFE_BOOKING_STEPS = [
   {
     step: "01",
     title: "Plot & Block Consultation",
-    desc: "Compare Blocks A–E, Overseas Block, and Union Downtown Commercial with Hafiz Ahmad Raza via office meeting, site tour, or live WhatsApp video tour.",
+    desc: "Compare Blocks A–F, Overseas Block, and Union Downtown Commercial with Hafiz Ahmad Raza via office meeting, site tour, or live WhatsApp video tour.",
   },
   {
     step: "02",
@@ -532,14 +588,27 @@ export const CONSTRUCTION_SERVICES = [
   },
 ];
 
-export const UNION_TOWN_FAQS = [
+export interface FAQItem {
+  q: string;
+  a: string;
+  externalLink?: {
+    label: string;
+    href: string;
+  };
+}
+
+export const UNION_TOWN_FAQS: FAQItem[] = [
   {
     q: "Is Union Town Lahore LDA Approved?",
-    a: "Yes. Union Town Lahore by Union Developers is an LDA-approved urban housing and commercial development located on Main Abdul Sattar Edhi Road and 150-ft Pine Avenue, offering complete legal security and verified land titles.",
+    a: "Yes. Union Town Lahore by Union Developers holds an LDA Approved Revised Layout spanning 1,532.3 Kanal in Mouza Khamba covering Blocks A–G on Main Abdul Sattar Edhi Road and 150-ft Pine Avenue, providing complete legal title security.",
+    externalLink: {
+      label: "Verify on Official LDA Approved Schemes Portal",
+      href: SITE_CONFIG.ldaVerificationUrl,
+    },
   },
   {
     q: "What plot sizes are available in Union Town Lahore?",
-    a: "Residential plots are available in 3 Marla, 5 Marla, 10 Marla, and 1 Kanal on a 2-Year Payment Plan. Commercial plots include 2.66 Marla (Overseas & C Block) and 4, 6, 8, and 10 Marla in Union Downtown along Abdul Sattar Edhi Road and Pine Avenue.",
+    a: "Residential plots are available in 3 Marla, 5 Marla, 10 Marla, and 1 Kanal on a 2-Year Payment Plan across Blocks A–F & Overseas Block. Commercial plots include 2.66 Marla (Overseas & C Block) and 4, 6, 8, and 10 Marla in Union Downtown along Abdul Sattar Edhi Road and Pine Avenue.",
   },
   {
     q: "How can Overseas Pakistanis safely book a plot from UK, UAE, USA, or KSA?",
@@ -547,7 +616,7 @@ export const UNION_TOWN_FAQS = [
   },
   {
     q: "What is the current on-ground development status of Union Town?",
-    a: "Development is progressing rapidly across Blocks A through E. Block E Community Park is already inaugurated and operational, the Site Office in Block B is functioning, Corporate Office & Customer Support Center are nearing completion, road carpeting is active in Block C, and commercial plazas are already rising in Block D.",
+    a: "Development is progressing rapidly across Blocks A through F and the Overseas Block. Block E Community Park is inaugurated and operational, the Site Office in Block B is functioning, Corporate Office & Customer Support Center are nearing completion, road carpeting is active in Block C, street grading is underway in Block F, and commercial plazas are already rising in Block D.",
   },
   {
     q: "Do Tahir Brothers also construct houses and plazas after plot possession?",

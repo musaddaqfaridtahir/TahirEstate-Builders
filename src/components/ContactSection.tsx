@@ -8,8 +8,14 @@ import {
   MessageCircle,
   CheckCircle2,
   ShieldCheck,
+  AlertCircle,
 } from "lucide-react";
 import { SITE_CONFIG, buildWhatsAppUrl } from "@/data/unionTownData";
+
+interface FormErrors {
+  name?: string;
+  phone?: string;
+}
 
 export default function ContactSection() {
   const [formData, setFormData] = useState({
@@ -20,18 +26,46 @@ export default function ContactSection() {
     message: "",
   });
 
+  const [errors, setErrors] = useState<FormErrors>({});
   const [submitted, setSubmitted] = useState(false);
+
+  const validateForm = (): FormErrors => {
+    const nextErrors: FormErrors = {};
+    const trimmedName = formData.name.trim();
+    const trimmedPhone = formData.phone.trim();
+    const digitCount = trimmedPhone.replace(/\D/g, "").length;
+
+    if (trimmedName.length < 2) {
+      nextErrors.name = "Please enter your full name (at least 2 characters).";
+    }
+
+    if (!trimmedPhone) {
+      nextErrors.phone = "Please enter your WhatsApp or phone number.";
+    } else if (!/^[+\d\s\-()]+$/.test(trimmedPhone) || digitCount < 10 || digitCount > 15) {
+      nextErrors.phone =
+        "Please enter a valid phone number with 10 to 15 digits (e.g. +92 300 1234567).";
+    }
+
+    return nextErrors;
+  };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    const validationErrors = validateForm();
+    if (Object.keys(validationErrors).length > 0) {
+      setErrors(validationErrors);
+      return;
+    }
+
+    setErrors({});
     const whatsappMsg =
       `Assalam-o-Alaikum ${SITE_CONFIG.mdName} Sahib!\n` +
       `New Union Town Lahore Inquiry from Tahir Brothers Website:\n` +
-      `• Name: ${formData.name}\n` +
-      `• WhatsApp / Phone: ${formData.phone}\n` +
-      (formData.cityCountry ? `• City / Country: ${formData.cityCountry}\n` : "") +
+      `• Name: ${formData.name.trim()}\n` +
+      `• WhatsApp / Phone: ${formData.phone.trim()}\n` +
+      (formData.cityCountry.trim() ? `• City / Country: ${formData.cityCountry.trim()}\n` : "") +
       `• Requirement: ${formData.interest}\n` +
-      (formData.message ? `• Message: ${formData.message}` : "");
+      (formData.message.trim() ? `• Message: ${formData.message.trim()}` : "");
 
     window.open(buildWhatsAppUrl(whatsappMsg), "_blank", "noopener,noreferrer");
     setSubmitted(true);
@@ -40,12 +74,12 @@ export default function ContactSection() {
   return (
     <section
       id="contact"
-      className="py-20 lg:py-24 bg-ivory-50 relative border-b border-ivory-200"
+      className="scroll-mt-24 py-20 lg:py-24 bg-ivory-50 relative border-b border-ivory-200"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Heading */}
         <div className="text-center max-w-3xl mx-auto mb-14 space-y-3">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-navy-900 text-gold-300 border border-gold-500/40 text-xs font-bold tracking-wider uppercase">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#0B0D10] text-gold-300 border border-gold-500/40 text-xs font-bold tracking-wider uppercase">
             <MapPin className="w-4 h-4 text-gold-400" />
             <span>Direct Office &amp; VIP Booking Desk</span>
           </div>
@@ -62,7 +96,7 @@ export default function ContactSection() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
           {/* Left: Office Information Card */}
           <div className="lg:col-span-5">
-            <div className="bg-navy-950 text-white rounded-3xl p-7 sm:p-8 border border-gold-500/30 shadow-luxury-dark space-y-6 h-full flex flex-col justify-between">
+            <div className="bg-[#0B0D10] text-white rounded-3xl p-7 sm:p-8 border border-gold-500/30 shadow-luxury-dark space-y-6 h-full flex flex-col justify-between">
               <div className="space-y-6">
                 <div className="flex items-center gap-3.5 border-b border-white/10 pb-5">
                   <img
@@ -131,23 +165,33 @@ export default function ContactSection() {
                 </div>
               </div>
 
-              <div className="p-4 rounded-2xl bg-navy-900 border border-gold-500/25 space-y-1.5">
-                <div className="flex items-center justify-between text-xs">
-                  <span className="text-gold-400 font-bold">{SITE_CONFIG.mdName}</span>
-                  <span className="text-emerald-400 font-semibold inline-flex items-center gap-1">
-                    <ShieldCheck className="w-3.5 h-3.5" />
-                    {SITE_CONFIG.mdTitle}
-                  </span>
+              <div className="space-y-3">
+                <a
+                  href={`tel:${SITE_CONFIG.phoneRaw}`}
+                  className="w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-gradient-to-r from-[#D4AF37] to-[#E5C158] hover:brightness-110 text-[#0B0D10] font-extrabold text-xs shadow-md transition-all"
+                >
+                  <Phone className="w-3.5 h-3.5" />
+                  <span>Call Direct ({SITE_CONFIG.phoneDisplay})</span>
+                </a>
+
+                <div className="p-4 rounded-2xl bg-[#111419] border border-gold-500/25 space-y-1.5">
+                  <div className="flex items-center justify-between text-xs">
+                    <span className="text-gold-400 font-bold">{SITE_CONFIG.mdName}</span>
+                    <span className="text-emerald-400 font-semibold inline-flex items-center gap-1">
+                      <ShieldCheck className="w-3.5 h-3.5" />
+                      {SITE_CONFIG.mdTitle}
+                    </span>
+                  </div>
+                  <p className="text-xs text-slate-300">
+                    Direct allotment verification, CAD map marking, site tours &amp;
+                    turnkey construction quotes.
+                  </p>
                 </div>
-                <p className="text-xs text-slate-300">
-                  Direct allotment verification, CAD map marking, site tours &amp;
-                  turnkey construction quotes.
-                </p>
               </div>
             </div>
           </div>
 
-          {/* Right: Direct WhatsApp Lead Capture Form */}
+          {/* Right: Validated Direct WhatsApp Lead Capture Form */}
           <div className="lg:col-span-7 bg-white rounded-3xl p-7 sm:p-8 border border-ivory-200 shadow-luxury">
             <div className="mb-6">
               <h3 className="font-serif text-2xl sm:text-3xl font-bold text-navy-950">
@@ -162,62 +206,109 @@ export default function ContactSection() {
             {submitted ? (
               <div className="p-8 rounded-2xl bg-emerald-50 border border-emerald-200 text-center space-y-3">
                 <CheckCircle2 className="w-12 h-12 text-emerald-600 mx-auto" />
-                <h4 className="text-lg font-extrabold text-emerald-950">
+                <p className="text-lg font-extrabold text-emerald-950">
                   Inquiry Ready on WhatsApp!
-                </h4>
+                </p>
                 <p className="text-xs sm:text-sm text-emerald-800">
                   Connecting you directly with {SITE_CONFIG.mdName} (
                   {SITE_CONFIG.phoneDisplay})...
                 </p>
                 <button
+                  type="button"
                   onClick={() => setSubmitted(false)}
-                  className="px-5 py-2.5 bg-navy-950 text-gold-300 rounded-xl text-xs font-bold"
+                  className="px-5 py-2.5 bg-[#0B0D10] text-gold-300 rounded-xl text-xs font-bold"
                 >
                   Send Another Inquiry
                 </button>
               </div>
             ) : (
-              <form onSubmit={handleSubmit} className="space-y-4 text-sm">
+              <form onSubmit={handleSubmit} noValidate className="space-y-4 text-sm">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-xs font-bold text-navy-900 uppercase tracking-wider mb-1.5">
+                    <label
+                      htmlFor="contact-name"
+                      className="block text-xs font-bold text-navy-900 uppercase tracking-wider mb-1.5"
+                    >
                       Your Full Name *
                     </label>
                     <input
+                      id="contact-name"
                       type="text"
                       required
+                      aria-invalid={Boolean(errors.name)}
+                      aria-describedby={errors.name ? "contact-name-error" : undefined}
                       placeholder="e.g. Muhammad Usman"
                       value={formData.name}
-                      onChange={(e) =>
-                        setFormData({ ...formData, name: e.target.value })
-                      }
-                      className="w-full px-4 py-3 rounded-xl border border-ivory-200 bg-ivory-50/50 focus:bg-white focus:ring-2 focus:ring-gold-500 focus:border-gold-500 outline-none transition-all"
+                      onChange={(e) => {
+                        setFormData({ ...formData, name: e.target.value });
+                        if (errors.name) setErrors((prev) => ({ ...prev, name: undefined }));
+                      }}
+                      className={`w-full px-4 py-3 rounded-xl border bg-ivory-50/50 focus:bg-white focus:ring-2 outline-none transition-all ${
+                        errors.name
+                          ? "border-red-500 focus:ring-red-400"
+                          : "border-ivory-200 focus:ring-gold-500 focus:border-gold-500"
+                      }`}
                     />
+                    {errors.name && (
+                      <p
+                        id="contact-name-error"
+                        role="alert"
+                        className="mt-1.5 text-xs font-semibold text-red-600 flex items-center gap-1"
+                      >
+                        <AlertCircle className="w-3.5 h-3.5 shrink-0" />
+                        <span>{errors.name}</span>
+                      </p>
+                    )}
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold text-navy-900 uppercase tracking-wider mb-1.5">
+                    <label
+                      htmlFor="contact-phone"
+                      className="block text-xs font-bold text-navy-900 uppercase tracking-wider mb-1.5"
+                    >
                       WhatsApp / Phone Number *
                     </label>
                     <input
+                      id="contact-phone"
                       type="tel"
                       required
+                      aria-invalid={Boolean(errors.phone)}
+                      aria-describedby={errors.phone ? "contact-phone-error" : undefined}
                       placeholder="+92 300 1234567 / +44 / +971"
                       value={formData.phone}
-                      onChange={(e) =>
-                        setFormData({ ...formData, phone: e.target.value })
-                      }
-                      className="w-full px-4 py-3 rounded-xl border border-ivory-200 bg-ivory-50/50 focus:bg-white focus:ring-2 focus:ring-gold-500 focus:border-gold-500 outline-none transition-all"
+                      onChange={(e) => {
+                        setFormData({ ...formData, phone: e.target.value });
+                        if (errors.phone) setErrors((prev) => ({ ...prev, phone: undefined }));
+                      }}
+                      className={`w-full px-4 py-3 rounded-xl border bg-ivory-50/50 focus:bg-white focus:ring-2 outline-none transition-all ${
+                        errors.phone
+                          ? "border-red-500 focus:ring-red-400"
+                          : "border-ivory-200 focus:ring-gold-500 focus:border-gold-500"
+                      }`}
                     />
+                    {errors.phone && (
+                      <p
+                        id="contact-phone-error"
+                        role="alert"
+                        className="mt-1.5 text-xs font-semibold text-red-600 flex items-center gap-1"
+                      >
+                        <AlertCircle className="w-3.5 h-3.5 shrink-0" />
+                        <span>{errors.phone}</span>
+                      </p>
+                    )}
                   </div>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-xs font-bold text-navy-900 uppercase tracking-wider mb-1.5">
+                    <label
+                      htmlFor="contact-city"
+                      className="block text-xs font-bold text-navy-900 uppercase tracking-wider mb-1.5"
+                    >
                       City / Country (Optional)
                     </label>
                     <input
+                      id="contact-city"
                       type="text"
                       placeholder="e.g. Lahore, Dubai, London"
                       value={formData.cityCountry}
@@ -229,10 +320,14 @@ export default function ContactSection() {
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold text-navy-900 uppercase tracking-wider mb-1.5">
+                    <label
+                      htmlFor="contact-interest"
+                      className="block text-xs font-bold text-navy-900 uppercase tracking-wider mb-1.5"
+                    >
                       Requirement Category
                     </label>
                     <select
+                      id="contact-interest"
                       value={formData.interest}
                       onChange={(e) =>
                         setFormData({ ...formData, interest: e.target.value })
@@ -268,12 +363,16 @@ export default function ContactSection() {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-navy-900 uppercase tracking-wider mb-1.5">
+                  <label
+                    htmlFor="contact-message"
+                    className="block text-xs font-bold text-navy-900 uppercase tracking-wider mb-1.5"
+                  >
                     Specific Message or Preferred Block
                   </label>
                   <textarea
+                    id="contact-message"
                     rows={3}
-                    placeholder="Mention preferred block (A–E or Overseas), cash vs 2-year installment preference, or construction area..."
+                    placeholder="Mention preferred block (A–F or Overseas), cash vs 2-year installment preference, or construction area..."
                     value={formData.message}
                     onChange={(e) =>
                       setFormData({ ...formData, message: e.target.value })
@@ -284,7 +383,7 @@ export default function ContactSection() {
 
                 <button
                   type="submit"
-                  className="w-full inline-flex items-center justify-center gap-2.5 py-4 px-6 rounded-xl bg-navy-950 hover:bg-navy-800 text-gold-300 font-extrabold text-sm shadow-luxury transition-colors"
+                  className="w-full inline-flex items-center justify-center gap-2.5 py-4 px-6 rounded-xl bg-[#0B0D10] hover:bg-navy-800 text-gold-300 font-extrabold text-sm shadow-luxury transition-colors"
                 >
                   <MessageCircle className="w-4 h-4 text-emerald-400" />
                   <span>

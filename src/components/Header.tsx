@@ -32,8 +32,8 @@ export default function Header() {
     <header
       className={`sticky top-0 z-50 transition-all duration-300 ${
         isScrolled
-          ? "bg-navy-950/95 backdrop-blur-md shadow-luxury-dark border-b border-gold-500/25 py-2"
-          : "bg-navy-950/95 border-b border-white/10 py-3"
+          ? "bg-[#0B0D10]/95 backdrop-blur-md shadow-luxury-dark border-b border-gold-500/25 py-2"
+          : "bg-[#0B0D10]/95 border-b border-white/10 py-3"
       }`}
     >
       <div className="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8">
@@ -61,7 +61,7 @@ export default function Header() {
           {/* Desktop Navigation */}
           <nav
             aria-label="Primary Navigation"
-            className="hidden xl:flex items-center gap-1 bg-navy-900/80 border border-gold-500/20 rounded-full px-3 py-1.5"
+            className="hidden xl:flex items-center gap-1 bg-[#111419]/90 border border-gold-500/20 rounded-full px-3 py-1.5"
           >
             {navLinks.map((link) => (
               <a
@@ -74,8 +74,8 @@ export default function Header() {
             ))}
           </nav>
 
-          {/* Desktop / Tablet CTA Actions */}
-          <div className="hidden sm:flex items-center gap-2.5 shrink-0">
+          {/* Desktop Actions (WhatsApp hidden on < 768px mobile to avoid duplicate CTAs) */}
+          <div className="flex items-center gap-2.5 shrink-0">
             <a
               href={`tel:${SITE_CONFIG.phoneRaw}`}
               className="hidden md:inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 hover:bg-white/10 text-slate-100 font-semibold text-xs border border-white/15 transition-colors tabular-nums"
@@ -88,36 +88,18 @@ export default function Header() {
               href={whatsappHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-gold-500 via-gold-400 to-gold-500 hover:brightness-110 text-navy-950 font-extrabold text-xs shadow-gold-glow transition-all"
+              className="hidden md:inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-gold-500 via-gold-400 to-gold-500 hover:brightness-110 text-navy-950 font-extrabold text-xs shadow-gold-glow transition-all"
             >
               <MessageCircle className="w-3.5 h-3.5 fill-navy-950/15" />
               <span>Book Consultation</span>
             </a>
 
             <button
+              type="button"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="xl:hidden p-2 rounded-xl bg-white/5 text-gold-300 hover:bg-white/10 border border-gold-500/20 transition-colors"
+              className="xl:hidden p-2 rounded-xl bg-white/5 text-gold-300 hover:bg-white/10 border border-gold-500/25 transition-colors"
               aria-label="Toggle navigation menu"
-            >
-              {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-            </button>
-          </div>
-
-          {/* Mobile Actions */}
-          <div className="flex sm:hidden items-center gap-2 shrink-0">
-            <a
-              href={whatsappHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-gold-500 text-navy-950 font-extrabold text-[11px]"
-            >
-              <MessageCircle className="w-3.5 h-3.5" />
-              <span>Chat</span>
-            </a>
-            <button
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2 rounded-xl bg-white/5 text-gold-300 border border-gold-500/20"
-              aria-label="Toggle menu"
+              aria-expanded={mobileMenuOpen}
             >
               {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
@@ -127,9 +109,9 @@ export default function Header() {
 
       {/* Mobile / Tablet Drawer */}
       {mobileMenuOpen && (
-        <div className="xl:hidden bg-navy-950 border-t border-gold-500/20 px-5 pt-4 pb-6 shadow-luxury-dark">
+        <div className="xl:hidden bg-[#0B0D10] border-t border-gold-500/20 px-5 pt-4 pb-6 shadow-luxury-dark">
           <div className="max-w-7xl mx-auto flex flex-col gap-2">
-            <div className="p-3.5 rounded-2xl bg-navy-900 border border-gold-500/25 flex items-center justify-between mb-2">
+            <div className="p-3.5 rounded-2xl bg-[#111419] border border-gold-500/25 flex items-center justify-between mb-2">
               <div>
                 <p className="text-[11px] text-gold-400 font-bold uppercase tracking-wider">
                   {SITE_CONFIG.mdTitle}

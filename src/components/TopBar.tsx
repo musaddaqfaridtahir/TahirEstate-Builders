@@ -6,7 +6,7 @@ import { SITE_CONFIG } from "@/data/unionTownData";
 
 export default function TopBar() {
   return (
-    <div className="bg-navy-950 text-slate-300 text-[11px] sm:text-xs py-2 px-3 sm:px-4 border-b border-gold-500/20">
+    <div className="bg-[#0B0D10] text-slate-300 text-[11px] sm:text-xs py-2 px-3 sm:px-4 border-b border-gold-500/20">
       <div className="max-w-7xl mx-auto flex items-center justify-between gap-2">
         {/* Left: Official Authority & Location */}
         <div className="flex items-center gap-x-5 min-w-0">

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useMemo } from "react";
+import React, { useState, useMemo, useEffect } from "react";
 import {
   Calculator,
   MessageCircle,
@@ -22,13 +22,24 @@ export default function InstallmentCalculator() {
   const [selectedId, setSelectedId] = useState<string>("res-5m");
   const [currency, setCurrency] = useState<CurrencyCode>("PKR");
 
+  useEffect(() => {
+    const onSelectPlot = (ev: Event) => {
+      const customEv = ev as CustomEvent<string>;
+      if (customEv.detail) {
+        setSelectedId(customEv.detail);
+      }
+    };
+    window.addEventListener("select-union-town-plot", onSelectPlot);
+    return () => window.removeEventListener("select-union-town-plot", onSelectPlot);
+  }, []);
+
   const selectedPlot = useMemo(
     () =>
       UNION_TOWN_PLOTS.find((p) => p.id === selectedId) ?? UNION_TOWN_PLOTS[1],
     [selectedId]
   );
 
-  // Build exact official milestone timeline
+  // Build exact official milestone timeline (all 13 plans verified exact)
   const milestones = useMemo(() => {
     const items: { stage: string; timing: string; amount: number; type: "down" | "quarterly" | "yearly" }[] = [
       {
@@ -40,8 +51,6 @@ export default function InstallmentCalculator() {
     ];
 
     if (selectedPlot.quarterlyCount === 6) {
-      // 6 Quarterly + 2 Yearly across 24 Months:
-      // Q1 (M3), Q2 (M6), Q3 (M9), Yearly 1 (M12), Q4 (M15), Q5 (M18), Q6 (M21), Yearly 2 (M24)
       items.push(
         { stage: "1st Quarterly Installment", timing: "Month 3", amount: selectedPlot.quarterlyAmount, type: "quarterly" },
         { stage: "2nd Quarterly Installment", timing: "Month 6", amount: selectedPlot.quarterlyAmount, type: "quarterly" },
@@ -53,7 +62,6 @@ export default function InstallmentCalculator() {
         { stage: "2nd Yearly Installment", timing: "Month 24", amount: selectedPlot.yearlyAmount, type: "yearly" }
       );
     } else {
-      // 8 Quarterly + 2 Yearly (Overseas & C Block 2.66M Commercial)
       items.push(
         { stage: "Quarterly Installments 1 – 4", timing: "Year 1 (Every 3 Months)", amount: selectedPlot.quarterlyAmount * 4, type: "quarterly" },
         { stage: "1st Yearly Installment", timing: "End of Year 1", amount: selectedPlot.yearlyAmount, type: "yearly" },
@@ -85,9 +93,9 @@ export default function InstallmentCalculator() {
   return (
     <section
       id="calculator"
-      className="py-20 lg:py-24 bg-navy-950 text-white relative border-b border-gold-500/20 overflow-hidden"
+      className="scroll-mt-24 py-20 lg:py-24 bg-[#0B0D10] text-white relative border-b border-gold-500/20 overflow-hidden"
     >
-      <div className="absolute inset-0 bg-arch-grid opacity-40 pointer-events-none" />
+      <div className="hidden md:block absolute inset-0 bg-arch-grid opacity-35 pointer-events-none" />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Header */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
@@ -107,11 +115,12 @@ export default function InstallmentCalculator() {
           </div>
 
           {/* Currency Selector */}
-          <div className="flex items-center gap-1.5 bg-navy-900 p-1.5 rounded-xl border border-gold-500/25 self-start lg:self-auto">
+          <div className="flex items-center gap-1.5 bg-[#111419] p-1.5 rounded-xl border border-gold-500/25 self-start lg:self-auto">
             <Globe className="w-4 h-4 text-gold-400 ml-1.5 mr-0.5" />
             {(Object.keys(CURRENCIES) as CurrencyCode[]).map((code) => (
               <button
                 key={code}
+                type="button"
                 onClick={() => setCurrency(code)}
                 className={`px-3 py-1.5 rounded-lg text-xs font-extrabold transition-all ${
                   currency === code
@@ -127,7 +136,7 @@ export default function InstallmentCalculator() {
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {/* Left: Plot Selector List */}
-          <div className="lg:col-span-5 bg-navy-900/90 border border-white/10 rounded-3xl p-5 sm:p-6 space-y-5">
+          <div className="lg:col-span-5 bg-[#111419] border border-white/10 rounded-3xl p-5 sm:p-6 space-y-5">
             <div className="flex items-center justify-between">
               <span className="text-xs font-extrabold text-gold-400 uppercase tracking-widest">
                 1. Choose Your Plot Category
@@ -141,19 +150,18 @@ export default function InstallmentCalculator() {
                 return (
                   <button
                     key={plot.id}
+                    type="button"
                     onClick={() => setSelectedId(plot.id)}
                     className={`w-full text-left p-3.5 rounded-2xl border transition-all flex items-center justify-between gap-3 ${
                       isActive
-                        ? "bg-gradient-to-r from-gold-500/20 to-navy-800 border-gold-400 text-white shadow-lg"
-                        : "bg-navy-950/70 border-white/10 text-slate-300 hover:border-gold-500/40 hover:bg-navy-950"
+                        ? "bg-gradient-to-r from-gold-500/20 to-[#181e28] border-gold-400 text-white shadow-lg"
+                        : "bg-[#0B0D10]/80 border-white/10 text-slate-300 hover:border-gold-500/40 hover:bg-[#0B0D10]"
                     }`}
                   >
                     <div className="min-w-0">
-                      <div className="flex items-center gap-2">
-                        <span className="text-sm font-bold truncate">
-                          {plot.title}
-                        </span>
-                      </div>
+                      <span className="text-sm font-bold block truncate">
+                        {plot.title}
+                      </span>
                       <span className="text-[11px] text-slate-400 block truncate">
                         {plot.subLocation}
                       </span>
@@ -179,7 +187,7 @@ export default function InstallmentCalculator() {
           </div>
 
           {/* Right: Live Cashflow Breakdown & Milestone Table */}
-          <div className="lg:col-span-7 bg-gradient-to-br from-navy-900 via-navy-900 to-navy-800 border border-gold-500/35 rounded-3xl p-6 sm:p-8 shadow-luxury-dark space-y-6">
+          <div className="lg:col-span-7 bg-gradient-to-br from-[#111419] via-[#111419] to-[#151c27] border border-gold-500/35 rounded-3xl p-6 sm:p-8 shadow-luxury-dark space-y-6">
             {/* Selected Plot Summary Header */}
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/10 pb-5">
               <div>
@@ -193,7 +201,7 @@ export default function InstallmentCalculator() {
                   {selectedPlot.subLocation}
                 </p>
               </div>
-              <div className="sm:text-right bg-navy-950/80 px-4 py-3 rounded-2xl border border-gold-500/30 shrink-0">
+              <div className="sm:text-right bg-[#0B0D10] px-4 py-3 rounded-2xl border border-gold-500/30 shrink-0">
                 <span className="text-[10px] uppercase tracking-wider text-slate-400 block">
                   Total Plot Value
                 </span>
@@ -217,7 +225,7 @@ export default function InstallmentCalculator() {
                 </span>
               </div>
 
-              <div className="rounded-2xl bg-navy-950/80 border border-white/10 p-4">
+              <div className="rounded-2xl bg-[#0B0D10] border border-white/10 p-4">
                 <span className="text-[11px] text-slate-300 font-semibold block">
                   Per Quarter ({selectedPlot.quarterlyCount}x)
                 </span>
@@ -238,7 +246,7 @@ export default function InstallmentCalculator() {
 
             {/* Milestone Timeline */}
             <div className="space-y-3">
-              <div className="flex items-center justify-between text-xs">
+              <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                 <span className="inline-flex items-center gap-1.5 font-bold text-slate-200 uppercase tracking-wider">
                   <CalendarDays className="w-4 h-4 text-gold-400" />
                   2-Year Cashflow Breakdown
@@ -248,7 +256,7 @@ export default function InstallmentCalculator() {
                 </span>
               </div>
 
-              <div className="rounded-2xl border border-white/10 overflow-hidden divide-y divide-white/10 bg-navy-950/60">
+              <div className="rounded-2xl border border-white/10 overflow-hidden divide-y divide-white/10 bg-[#0B0D10]/70">
                 {milestones.map((m) => (
                   <div
                     key={m.stage}
@@ -283,12 +291,12 @@ export default function InstallmentCalculator() {
             </div>
 
             {/* WhatsApp Lock CTA */}
-            <div className="pt-1 flex flex-col sm:flex-row items-center gap-3">
+            <div className="pt-1">
               <a
                 href={whatsappScheduleLink}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full flex items-center justify-center gap-2.5 py-4 px-6 rounded-xl bg-gradient-to-r from-gold-500 via-gold-400 to-gold-500 hover:brightness-110 text-navy-950 font-extrabold text-sm shadow-gold-glow transition-all"
+                className="w-full flex items-center justify-center gap-2.5 py-4 px-6 rounded-xl bg-gradient-to-r from-[#D4AF37] via-[#E5C158] to-[#D4AF37] hover:brightness-110 text-[#0B0D10] font-extrabold text-sm shadow-gold-glow transition-all"
               >
                 <MessageCircle className="w-4 h-4 fill-navy-950/15" />
                 <span>Send This Schedule to {SITE_CONFIG.mdName} on WhatsApp</span>

@@ -6,6 +6,9 @@ import { SITE_CONFIG } from "@/data/unionTownData";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_CONFIG.domainUrl),
+  alternates: {
+    canonical: "/",
+  },
   title: {
     default:
       "Tahir Brothers Estate & Builders | Union Town Lahore Official Sales & Construction",

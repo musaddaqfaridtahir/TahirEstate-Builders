@@ -21,15 +21,15 @@ export default function LocationAndProcess() {
   return (
     <section
       id="location"
-      className="py-20 lg:py-24 bg-white relative border-b border-ivory-200"
+      className="scroll-mt-24 py-20 lg:py-24 bg-white relative border-b border-ivory-200"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-20">
-        {/* Part 1: Prime Location & Embedded Google Map */}
+        {/* Part 1: Prime Location & Styled Dark-Gold Embedded Google Map */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           {/* Left: Connectivity Highlights */}
           <div className="lg:col-span-5 space-y-6">
             <div className="space-y-3">
-              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-navy-900 text-gold-300 border border-gold-500/40 text-xs font-bold tracking-wider uppercase">
+              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#0B0D10] text-gold-300 border border-gold-500/40 text-xs font-bold tracking-wider uppercase">
                 <MapPin className="w-4 h-4 text-gold-400" />
                 <span>Prime Urban Connectivity</span>
               </div>
@@ -51,7 +51,7 @@ export default function LocationAndProcess() {
                   key={loc.place}
                   className="flex items-center gap-3.5 p-3.5 rounded-2xl bg-ivory-50 border border-ivory-200 hover:border-gold-400 transition-colors"
                 >
-                  <div className="px-3 py-1.5 rounded-xl bg-navy-950 text-gold-400 font-extrabold text-xs shrink-0 tabular-nums min-w-[68px] text-center">
+                  <div className="px-3 py-1.5 rounded-xl bg-[#0B0D10] text-gold-400 font-extrabold text-xs shrink-0 tabular-nums min-w-[68px] text-center">
                     {loc.time}
                   </div>
                   <div className="min-w-0">
@@ -68,34 +68,40 @@ export default function LocationAndProcess() {
               href={SITE_CONFIG.googleMapsDirectUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 text-xs font-extrabold text-navy-950 hover:text-gold-700 uppercase tracking-wider"
+              className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#0B0D10] hover:bg-navy-800 text-gold-300 text-xs font-extrabold uppercase tracking-wider shadow-md transition-colors"
             >
-              <Navigation className="w-4 h-4 text-gold-600" />
-              <span>Open Directions in Google Maps</span>
+              <Navigation className="w-4 h-4 text-gold-400" />
+              <span>Open in Google Maps</span>
               <ExternalLink className="w-3.5 h-3.5" />
             </a>
           </div>
 
-          {/* Right: Embedded Google Map Frame */}
+          {/* Right: Dark-Gold Styled Live Google Map Frame */}
           <div className="lg:col-span-7">
-            <div className="rounded-3xl overflow-hidden border-2 border-navy-950/10 shadow-luxury bg-ivory-100">
-              <div className="px-5 py-3.5 bg-navy-950 text-white flex items-center justify-between gap-3">
+            <div className="rounded-3xl overflow-hidden border border-gold-500/45 shadow-luxury-dark bg-[#0B0D10]">
+              <div className="px-4 sm:px-5 py-3.5 bg-[#0B0D10] text-white flex items-center justify-between gap-3 border-b border-gold-500/25">
                 <div className="flex items-center gap-2 min-w-0">
                   <MapPin className="w-4 h-4 text-gold-400 shrink-0" />
                   <span className="text-xs sm:text-sm font-bold truncate">
                     {SITE_CONFIG.officeAddressShort}
                   </span>
                 </div>
-                <span className="text-[11px] font-bold text-emerald-400 bg-emerald-950/70 border border-emerald-500/30 px-2.5 py-0.5 rounded-full shrink-0">
-                  Live Map
-                </span>
+                <a
+                  href={SITE_CONFIG.googleMapsDirectUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 text-[11px] font-bold text-gold-300 hover:text-gold-200 bg-gold-500/15 border border-gold-500/35 px-2.5 py-1 rounded-full shrink-0 transition-colors"
+                >
+                  <span>Google Maps</span>
+                  <ExternalLink className="w-3 h-3" />
+                </a>
               </div>
 
-              <div className="relative w-full h-[400px] sm:h-[460px]">
+              <div className="relative w-full h-[380px] sm:h-[460px] bg-[#111419]">
                 <iframe
                   src={SITE_CONFIG.googleMapsEmbedUrl}
-                  title="Union Town Lahore Office & Project Location Map"
-                  className="w-full h-full border-0"
+                  title="Tahir Brothers Office & Union Town Lahore Location Map"
+                  className="w-full h-full border-0 brightness-[0.93] contrast-[1.06] saturate-[0.92]"
                   allowFullScreen
                   loading="lazy"
                   referrerPolicy="strict-origin-when-cross-origin"
@@ -105,9 +111,9 @@ export default function LocationAndProcess() {
           </div>
         </div>
 
-        {/* Part 2: 4-Step Safe Booking Process & Authorized Partner Trust Slot */}
-        <div className="rounded-3xl bg-navy-950 text-white p-8 sm:p-10 lg:p-12 border border-gold-500/30 shadow-luxury-dark space-y-10 relative overflow-hidden">
-          <div className="absolute inset-0 bg-arch-grid opacity-30 pointer-events-none" />
+        {/* Part 2: 4-Step Safe Booking Process & Official LDA Verification Reference */}
+        <div className="rounded-3xl bg-[#0B0D10] text-white p-7 sm:p-10 lg:p-12 border border-gold-500/30 shadow-luxury-dark space-y-10 relative overflow-hidden">
+          <div className="hidden md:block absolute inset-0 bg-arch-grid opacity-30 pointer-events-none" />
 
           <div className="relative z-10 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
             <div className="space-y-2 max-w-2xl">
@@ -130,7 +136,7 @@ export default function LocationAndProcess() {
               )}
               target="_blank"
               rel="noopener noreferrer"
-              className="shrink-0 inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 font-extrabold text-xs sm:text-sm shadow-gold-glow transition-colors"
+              className="shrink-0 inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-gradient-to-r from-[#D4AF37] via-[#E5C158] to-[#D4AF37] hover:brightness-110 text-[#0B0D10] font-extrabold text-xs sm:text-sm shadow-gold-glow transition-all"
             >
               <MessageCircle className="w-4 h-4" />
               <span>Verify Booking Process</span>
@@ -142,7 +148,7 @@ export default function LocationAndProcess() {
             {SAFE_BOOKING_STEPS.map((s) => (
               <div
                 key={s.step}
-                className="rounded-2xl bg-navy-900/90 border border-white/10 hover:border-gold-500/40 p-5 space-y-3 transition-colors"
+                className="rounded-2xl bg-[#111419] border border-white/10 hover:border-gold-500/40 p-5 space-y-3 transition-colors"
               >
                 <div className="flex items-center justify-between">
                   <span className="font-serif text-3xl font-bold text-gold-400">
@@ -156,24 +162,23 @@ export default function LocationAndProcess() {
             ))}
           </div>
 
-          {/* Official Sales Authorization Credential Banner (Ready for Scanned Certificate Drop-in) */}
-          <div className="relative z-10 rounded-2xl bg-gradient-to-r from-navy-900 via-navy-800 to-navy-900 border border-gold-500/35 p-6 flex flex-col md:flex-row items-center justify-between gap-6">
+          {/* Official LDA Scheme Verification & Sales Authorization Banner */}
+          <div className="relative z-10 rounded-2xl bg-[#111419] border border-gold-500/35 p-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
             <div className="flex items-start gap-4">
               <div className="w-12 h-12 rounded-2xl bg-gold-500/15 border border-gold-400/40 flex items-center justify-center text-gold-400 shrink-0">
                 <Award className="w-6 h-6" />
               </div>
-              <div className="space-y-1">
+              <div className="space-y-1.5">
                 <span className="text-[11px] font-extrabold uppercase tracking-widest text-gold-400 block">
-                  Official Union Town Sales Desk
+                  Official LDA Approval &amp; Sales Verification
                 </span>
                 <h4 className="text-base sm:text-lg font-bold text-white">
-                  Direct File Verification &amp; Authorized Sales Credentials
+                  {SITE_CONFIG.ldaVerificationNote}
                 </h4>
                 <p className="text-xs text-slate-300 max-w-2xl leading-relaxed">
                   All plot bookings, allotment letters, and biometric transfers are
-                  verified on-site at Union Town Lahore management offices. Official
-                  authorization credentials are available for inspection at our office or
-                  via WhatsApp prior to any payment.
+                  verified on-site at Union Town Lahore management offices with direct
+                  Pay Orders in favor of Union Developers.
                 </p>
               </div>
             </div>
@@ -188,10 +193,16 @@ export default function LocationAndProcess() {
                 View Official Certificate
               </a>
             ) : (
-              <div className="shrink-0 px-4 py-2.5 rounded-xl bg-emerald-950/70 border border-emerald-500/40 text-emerald-300 text-xs font-bold flex items-center gap-2">
-                <ShieldCheck className="w-4 h-4 text-emerald-400" />
-                <span>LDA Approved • Direct Union Developers Pay Order</span>
-              </div>
+              <a
+                href={SITE_CONFIG.ldaVerificationUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="shrink-0 inline-flex items-center gap-2 px-4 py-3 rounded-xl bg-emerald-950/75 hover:bg-emerald-900/80 border border-emerald-500/45 text-emerald-300 text-xs font-bold transition-colors"
+              >
+                <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0" />
+                <span>Verify on LDA Portal</span>
+                <ExternalLink className="w-3.5 h-3.5 shrink-0" />
+              </a>
             )}
           </div>
         </div>

@@ -67,7 +67,7 @@ export default function DevelopmentVideos() {
   return (
     <section
       id="videos"
-      className="py-20 lg:py-24 bg-navy-950 text-white relative border-b border-gold-500/20 overflow-hidden"
+      className="scroll-mt-24 py-20 lg:py-24 bg-[#0B0D10] text-white relative border-b border-gold-500/20 overflow-hidden"
     >
       <div className="hidden md:block absolute inset-0 bg-arch-grid opacity-35 pointer-events-none" />
 
@@ -130,9 +130,9 @@ export default function DevelopmentVideos() {
                         <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-gold-400">
                           {SITE_CONFIG.brandName}
                         </p>
-                        <h4 className="font-serif text-lg sm:text-xl font-bold text-white mt-1">
+                        <p className="font-serif text-lg sm:text-xl font-bold text-white mt-1">
                           Book Your Union Town Site Visit Today
-                        </h4>
+                        </p>
                         <p className="text-xs text-slate-300 mt-1">
                           Direct Advisory: {SITE_CONFIG.mdName} ({SITE_CONFIG.phoneDisplay})
                         </p>

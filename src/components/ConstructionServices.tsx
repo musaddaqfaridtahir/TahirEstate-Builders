@@ -33,9 +33,9 @@ export default function ConstructionServices() {
   return (
     <section
       id="construction"
-      className="py-20 lg:py-24 bg-navy-950 text-white relative border-b border-gold-500/20 overflow-hidden"
+      className="scroll-mt-24 py-20 lg:py-24 bg-[#0B0D10] text-white relative border-b border-gold-500/20 overflow-hidden"
     >
-      <div className="absolute inset-0 bg-arch-grid opacity-35 pointer-events-none" />
+      <div className="hidden md:block absolute inset-0 bg-arch-grid opacity-35 pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Header */}
@@ -61,7 +61,7 @@ export default function ConstructionServices() {
             return (
               <div
                 key={service.id}
-                className="rounded-3xl bg-navy-900/90 border border-white/10 hover:border-gold-500/45 p-6 sm:p-8 flex flex-col justify-between space-y-6 shadow-luxury-dark transition-all"
+                className="rounded-3xl bg-[#111419] border border-white/10 hover:border-gold-500/45 p-6 sm:p-8 flex flex-col justify-between space-y-6 shadow-luxury-dark transition-all"
               >
                 <div className="space-y-4">
                   <div className="flex items-center justify-between gap-3">

@@ -10,7 +10,7 @@ export default function Footer() {
   );
 
   return (
-    <footer className="bg-navy-950 text-slate-400 text-sm border-t border-gold-500/20">
+    <footer className="bg-[#0B0D10] text-slate-400 text-sm border-t border-gold-500/20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
           {/* Column 1: Brand Identity */}
@@ -49,9 +49,9 @@ export default function Footer() {
 
           {/* Column 2: Quick Navigation */}
           <div className="space-y-3">
-            <h4 className="text-xs font-extrabold text-white uppercase tracking-widest border-b border-white/10 pb-2.5">
+            <h3 className="text-xs font-extrabold text-white uppercase tracking-widest border-b border-white/10 pb-2.5">
               Explore Portal
-            </h4>
+            </h3>
             <ul className="space-y-2.5 text-xs">
               <li>
                 <a href="#plots" className="hover:text-gold-400 transition-colors">
@@ -88,9 +88,9 @@ export default function Footer() {
 
           {/* Column 3: Official Plot Tiers */}
           <div className="space-y-3">
-            <h4 className="text-xs font-extrabold text-white uppercase tracking-widest border-b border-white/10 pb-2.5">
+            <h3 className="text-xs font-extrabold text-white uppercase tracking-widest border-b border-white/10 pb-2.5">
               Union Town Inventory
-            </h4>
+            </h3>
             <ul className="space-y-2.5 text-xs">
               <li className="flex justify-between text-slate-300">
                 <span>3 Marla Residential</span>
@@ -121,9 +121,9 @@ export default function Footer() {
 
           {/* Column 4: Direct Office */}
           <div className="space-y-3">
-            <h4 className="text-xs font-extrabold text-white uppercase tracking-widest border-b border-white/10 pb-2.5">
+            <h3 className="text-xs font-extrabold text-white uppercase tracking-widest border-b border-white/10 pb-2.5">
               Office &amp; Direct Line
-            </h4>
+            </h3>
             <div className="space-y-3 text-xs">
               <div className="flex items-start gap-2 text-slate-300">
                 <MapPin className="w-4 h-4 text-gold-400 shrink-0 mt-0.5" />
