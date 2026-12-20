@@ -52,9 +52,9 @@ export const SITE_CONFIG = {
     "Union Town Lahore (Main Abdul Sattar Edhi Road & 150-ft Pine Avenue Corridor), Lahore, Pakistan",
   officeHours: "10:00 AM – 09:00 PM (7 Days a Week)",
   googleMapsEmbedUrl:
-    "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d11623.571909974507!2d74.23583271915246!3d31.437044063873138!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x391901bfccab5327%3A0x20fd2112e62ae016!2sUnion%20Town%20Lahore%2C%20Pakistan!5e0!3m2!1sen!2s!4v1797751210876!5m2!1sen!2s",
+    "https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d3403.9342980626784!2d74.24676127560852!3d31.443475674249353!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zMzHCsDI2JzM2LjUiTiA3NMKwMTQnNTcuNiJF!5e0!3m2!1sen!2s!4v1797757284234!5m2!1sen!2s",
   googleMapsDirectUrl:
-    "https://www.google.com/maps/search/?api=1&query=Union+Town+Lahore+Pakistan",
+    "https://www.google.com/maps/search/?api=1&query=31.443475674249353,74.24676127560852",
   /** Set certificateImageUrl once official Union Developers certificate is received */
   certificateReady: false,
   certificateImageUrl: "",

@@ -49,8 +49,12 @@ export default function AboutConsultant() {
               {/* Gold-Framed Executive Portrait */}
               <div className="relative aspect-[4/4.3] bg-navy-900 overflow-hidden">
                 <img
-                  src="/images/hafiz-ahmad-raza.jpg"
+                  src="/images/hafiz-ahmad-raza.webp"
                   alt={`${SITE_CONFIG.mdName} — ${SITE_CONFIG.mdTitle}, ${SITE_CONFIG.brandName}`}
+                  width={640}
+                  height={709}
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-cover object-top"
                 />
                 <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-navy-950 via-navy-950/70 to-transparent" />

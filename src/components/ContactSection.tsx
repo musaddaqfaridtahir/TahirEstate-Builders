@@ -66,9 +66,12 @@ export default function ContactSection() {
               <div className="space-y-6">
                 <div className="flex items-center gap-3.5 border-b border-white/10 pb-5">
                   <img
-                    src="/images/tahir-logo.png"
+                    src="/images/tahir-logo-light.png"
                     alt="Tahir Brothers Estate & Builders"
-                    className="w-12 h-12 rounded-full border-2 border-gold-400 bg-white shrink-0"
+                    width={52}
+                    height={52}
+                    loading="lazy"
+                    className="w-12 h-12 object-contain shrink-0"
                   />
                   <div>
                     <h3 className="font-serif text-xl font-bold text-white">

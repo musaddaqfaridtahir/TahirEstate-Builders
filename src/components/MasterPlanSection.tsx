@@ -131,8 +131,11 @@ export default function MasterPlanSection() {
                 className="mx-auto"
               >
                 <img
-                  src="/images/union-town-master-plan.jpg"
+                  src="/images/union-town-master-plan-preview.webp"
                   alt="Union Town Lahore Official CAD Master Plan showing Blocks A through F, Overseas Block, Pine Avenue and Abdul Sattar Edhi Road"
+                  width={1400}
+                  height={1978}
+                  decoding="async"
                   className="w-full h-auto rounded-xl shadow-md border border-slate-200 bg-white"
                   loading="lazy"
                 />
@@ -274,8 +277,9 @@ export default function MasterPlanSection() {
             onClick={(e) => e.stopPropagation()}
           >
             <img
-              src="/images/union-town-master-plan.jpg"
+              src="/images/union-town-master-plan-full.webp"
               alt="Union Town Lahore Master Plan Full Resolution"
+              decoding="async"
               className="w-full h-auto max-w-none"
             />
           </div>

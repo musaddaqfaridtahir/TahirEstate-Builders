@@ -29,7 +29,7 @@ const VIDEOS: VideoCardItem[] = [
     subtitle:
       "Real aerial footage of Kadir Topbas Chowk, Abdul Sattar Edhi Road Clock Tower, Site Office, Corporate HQ, Block C carpeting, Block D plazas & illuminated night skyline.",
     src: "/videos/union-town-drone.mp4",
-    poster: "/images/drone-poster.jpg",
+    poster: "/images/drone-poster.webp",
     highlights: [
       "E-Block Community Park fully landscaped",
       "Site Office & Corporate HQ nearing finish",
@@ -43,7 +43,7 @@ const VIDEOS: VideoCardItem[] = [
     subtitle:
       "Complete Urdu presentation of Union Town's 2.5 km commercial corridor, 150-ft Pine Avenue connectivity, inaugurated parks, and urban lifestyle infrastructure.",
     src: "/videos/union-town-promo.mp4",
-    poster: "/images/promo-poster.jpg",
+    poster: "/images/promo-poster.webp",
     highlights: [
       "Direct 150-ft Pine Avenue & Edhi Road access",
       "LDA-approved urban master planning",
@@ -69,7 +69,7 @@ export default function DevelopmentVideos() {
       id="videos"
       className="py-20 lg:py-24 bg-navy-950 text-white relative border-b border-gold-500/20 overflow-hidden"
     >
-      <div className="absolute inset-0 bg-arch-grid opacity-35 pointer-events-none" />
+      <div className="hidden md:block absolute inset-0 bg-arch-grid opacity-35 pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Heading */}
@@ -97,13 +97,13 @@ export default function DevelopmentVideos() {
                 key={vid.id}
                 className="rounded-3xl bg-navy-900 border border-gold-500/25 overflow-hidden shadow-luxury-dark flex flex-col"
               >
-                {/* Video Container with Custom Tahir Brothers Branded End-Screen */}
+                {/* Video Container — Union Town logo stays clean top-left; Tahir Brothers logo burned & mirrored top-right */}
                 <div className="relative aspect-video bg-black">
                   <video
                     id={`video-${vid.id}`}
                     controls
                     playsInline
-                    preload="metadata"
+                    preload="none"
                     poster={vid.poster}
                     onEnded={() =>
                       setEndedMap((prev) => ({ ...prev, [vid.id]: true }))
@@ -116,39 +116,35 @@ export default function DevelopmentVideos() {
                     <source src={vid.src} type="video/mp4" />
                   </video>
 
-                  {/* Top-Right Subtle Brand Tag */}
-                  <div className="absolute top-3 left-3 pointer-events-none inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-navy-950/85 border border-gold-500/40 backdrop-blur-md text-[11px] font-bold text-gold-300">
-                    <Sparkles className="w-3 h-3 text-gold-400" />
-                    <span>{vid.tag}</span>
-                  </div>
-
                   {/* Branded Tahir Brothers CTA End-Screen Overlay (Zero Lead Leakage!) */}
                   {isEnded && (
-                    <div className="absolute inset-0 bg-navy-950/95 backdrop-blur-md flex flex-col items-center justify-center p-6 text-center space-y-4 animate-fade-up">
+                    <div className="absolute inset-0 bg-navy-950/95 backdrop-blur-md flex flex-col items-center justify-center p-5 sm:p-6 text-center space-y-3.5 animate-fade-up">
                       <img
-                        src="/images/tahir-logo.png"
+                        src="/images/tahir-logo-light.png"
                         alt="Tahir Brothers Estate & Builders"
-                        className="w-16 h-16 rounded-full border-2 border-gold-400 shadow-gold-glow bg-white"
+                        width={68}
+                        height={68}
+                        className="w-14 h-14 sm:w-16 sm:h-16 object-contain"
                       />
                       <div>
-                        <p className="text-xs font-bold uppercase tracking-[0.2em] text-gold-400">
+                        <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-gold-400">
                           {SITE_CONFIG.brandName}
                         </p>
-                        <h4 className="font-serif text-xl font-bold text-white mt-1">
+                        <h4 className="font-serif text-lg sm:text-xl font-bold text-white mt-1">
                           Book Your Union Town Site Visit Today
                         </h4>
                         <p className="text-xs text-slate-300 mt-1">
                           Direct Advisory: {SITE_CONFIG.mdName} ({SITE_CONFIG.phoneDisplay})
                         </p>
                       </div>
-                      <div className="flex flex-wrap items-center justify-center gap-2.5">
+                      <div className="flex flex-wrap items-center justify-center gap-2">
                         <a
                           href={buildWhatsAppUrl(
                             `Assalam-o-Alaikum ${SITE_CONFIG.mdName} Sahib! I just watched the "${vid.title}" video on your website and would like plot rates & site visit details.`
                           )}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs"
+                          className="inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs"
                         >
                           <MessageCircle className="w-4 h-4" />
                           <span>WhatsApp Now</span>
@@ -175,6 +171,10 @@ export default function DevelopmentVideos() {
                 {/* Video Details */}
                 <div className="p-6 space-y-4 flex-1 flex flex-col justify-between">
                   <div className="space-y-2">
+                    <div className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-gold-400">
+                      <Sparkles className="w-3.5 h-3.5" />
+                      <span>{vid.tag}</span>
+                    </div>
                     <h3 className="font-serif text-xl sm:text-2xl font-bold text-white">
                       {vid.title}
                     </h3>

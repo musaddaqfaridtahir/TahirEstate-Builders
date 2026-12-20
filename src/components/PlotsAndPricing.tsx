@@ -326,8 +326,9 @@ export default function PlotsAndPricing() {
 
             <div className="overflow-auto my-4 rounded-2xl bg-black/30 flex justify-center">
               <img
-                src="/images/union-town-payment-plan.jpg"
+                src="/images/union-town-payment-plan.webp"
                 alt="Official Union Town Lahore 2-Year Payment Plan Rate Sheet"
+                decoding="async"
                 className="max-h-[68vh] w-auto object-contain rounded-xl"
               />
             </div>

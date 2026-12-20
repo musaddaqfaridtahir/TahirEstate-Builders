@@ -39,7 +39,7 @@ export const metadata: Metadata = {
       "LDA-Approved 3, 5, 10 Marla, 1 Kanal Residential & Union Downtown Commercial Plots on 2-Year Payment Plans. Direct Advisory by Managing Director Hafiz Ahmad Raza.",
     images: [
       {
-        url: "/images/promo-poster.jpg",
+        url: "/images/promo-poster.webp",
         width: 1280,
         height: 720,
         alt: "Union Town Lahore — Tahir Brothers Estate & Builders",
@@ -51,7 +51,7 @@ export const metadata: Metadata = {
     title: "Tahir Brothers Estate & Builders | Union Town Lahore",
     description:
       "Official Union Town Lahore 2-Year Payment Plans, Interactive Master Plan & Turnkey Construction.",
-    images: ["/images/promo-poster.jpg"],
+    images: ["/images/promo-poster.webp"],
   },
   robots: {
     index: true,

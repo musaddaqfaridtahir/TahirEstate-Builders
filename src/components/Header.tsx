@@ -32,27 +32,27 @@ export default function Header() {
     <header
       className={`sticky top-0 z-50 transition-all duration-300 ${
         isScrolled
-          ? "bg-navy-950/95 backdrop-blur-xl shadow-luxury-dark border-b border-gold-500/25 py-2.5"
-          : "bg-navy-950/90 backdrop-blur-md border-b border-white/10 py-3.5"
+          ? "bg-navy-950/95 backdrop-blur-md shadow-luxury-dark border-b border-gold-500/25 py-2"
+          : "bg-navy-950/95 border-b border-white/10 py-3"
       }`}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between gap-4">
-          {/* Official Brand Logo & Lockup */}
-          <a href="#top" className="flex items-center gap-3 group shrink-0">
-            <div className="relative w-12 h-12 sm:w-13 sm:h-13 rounded-full p-[2px] bg-gradient-to-tr from-gold-600 via-gold-300 to-gold-500 shadow-gold-glow group-hover:scale-105 transition-transform duration-300">
-              <img
-                src="/images/tahir-logo.png"
-                alt="Tahir Brothers Estate & Builders Logo"
-                className="w-full h-full rounded-full object-cover bg-white"
-              />
-            </div>
+      <div className="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8">
+        <div className="flex items-center justify-between gap-2 sm:gap-4">
+          {/* Official Background-Removed Transparent Logo & Brand Lockup */}
+          <a href="#top" className="flex items-center gap-2.5 sm:gap-3 group min-w-0">
+            <img
+              src="/images/tahir-logo-light.png"
+              alt="Tahir Brothers Estate & Builders Logo"
+              width={48}
+              height={48}
+              className="w-10 h-10 sm:w-12 sm:h-12 object-contain shrink-0 group-hover:scale-105 transition-transform duration-300"
+            />
 
-            <div className="flex flex-col">
-              <span className="text-lg sm:text-xl font-extrabold text-white tracking-tight leading-none uppercase">
+            <div className="flex flex-col min-w-0">
+              <span className="text-base sm:text-xl font-extrabold text-white tracking-tight leading-none uppercase truncate">
                 TAHIR <span className="text-gold-400">BROTHERS</span>
               </span>
-              <span className="text-[10px] sm:text-[11px] font-bold text-gold-300/90 tracking-[0.22em] uppercase mt-1">
+              <span className="text-[9px] sm:text-[11px] font-bold text-gold-300/90 tracking-[0.18em] sm:tracking-[0.22em] uppercase mt-1 truncate">
                 ESTATE &amp; BUILDERS
               </span>
             </div>
@@ -74,7 +74,7 @@ export default function Header() {
             ))}
           </nav>
 
-          {/* Desktop CTA Actions */}
+          {/* Desktop / Tablet CTA Actions */}
           <div className="hidden sm:flex items-center gap-2.5 shrink-0">
             <a
               href={`tel:${SITE_CONFIG.phoneRaw}`}
@@ -103,16 +103,16 @@ export default function Header() {
             </button>
           </div>
 
-          {/* Mobile Hamburger */}
-          <div className="flex sm:hidden items-center gap-2">
+          {/* Mobile Actions */}
+          <div className="flex sm:hidden items-center gap-2 shrink-0">
             <a
               href={whatsappHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-gold-500 text-navy-950 font-bold text-xs"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-gold-500 text-navy-950 font-extrabold text-[11px]"
             >
               <MessageCircle className="w-3.5 h-3.5" />
-              <span>WhatsApp</span>
+              <span>Chat</span>
             </a>
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}

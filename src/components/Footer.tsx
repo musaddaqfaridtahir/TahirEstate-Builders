@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { ShieldCheck, MapPin, Phone, Clock, MessageCircle } from "lucide-react";
+import { ShieldCheck, MapPin, Phone, Clock, MessageCircle, ExternalLink } from "lucide-react";
 import { SITE_CONFIG, buildWhatsAppUrl } from "@/data/unionTownData";
 
 export default function Footer() {
@@ -11,18 +11,19 @@ export default function Footer() {
 
   return (
     <footer className="bg-navy-950 text-slate-400 text-sm border-t border-gold-500/20">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
           {/* Column 1: Brand Identity */}
           <div className="space-y-4">
             <div className="flex items-center gap-3">
-              <div className="w-12 h-12 rounded-full p-[2px] bg-gradient-to-tr from-gold-600 via-gold-300 to-gold-500 shrink-0">
-                <img
-                  src="/images/tahir-logo.png"
-                  alt="Tahir Brothers Estate & Builders Logo"
-                  className="w-full h-full rounded-full object-cover bg-white"
-                />
-              </div>
+              <img
+                src="/images/tahir-logo-light.png"
+                alt="Tahir Brothers Estate & Builders Logo"
+                width={52}
+                height={52}
+                loading="lazy"
+                className="w-12 h-12 object-contain shrink-0"
+              />
               <div>
                 <span className="text-lg font-extrabold text-white uppercase tracking-tight block leading-none">
                   TAHIR <span className="text-gold-400">BROTHERS</span>
@@ -161,14 +162,28 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* Bottom Copyright & Legal Bar */}
-        <div className="mt-12 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-4">
-          <p>
-            © {new Date().getFullYear()} {SITE_CONFIG.brandName}. All rights reserved.
+        {/* Bottom Copyright, Verification & Developer Credit Bar */}
+        <div className="mt-12 pt-6 border-t border-white/10 flex flex-col md:flex-row items-center justify-between text-xs text-slate-400 gap-4">
+          <p className="text-center md:text-left">
+            © 2026 {SITE_CONFIG.brandName}. All rights reserved.
           </p>
+
           <p className="flex items-center gap-1.5 text-slate-400">
-            <ShieldCheck className="w-4 h-4 text-emerald-500" />
+            <ShieldCheck className="w-4 h-4 text-emerald-500 shrink-0" />
             <span>Union Town Lahore • LDA Approved Urban Development</span>
+          </p>
+
+          <p className="text-slate-400">
+            Designed &amp; Engineered by{" "}
+            <a
+              href="https://musaddaq.tech"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 font-bold text-gold-400 hover:text-gold-300 underline decoration-gold-500/40 underline-offset-4 transition-colors"
+            >
+              <span>musaddaq.tech</span>
+              <ExternalLink className="w-3 h-3" />
+            </a>
           </p>
         </div>
       </div>
